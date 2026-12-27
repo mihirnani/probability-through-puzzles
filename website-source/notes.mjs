@@ -16,5 +16,5 @@ export const NOTES={
 'seatbelts':'The town is made up.',
 'extended-warranty':'The figures are made up. It’s worth doing the same with the real ones.',
 'simpsons-paradox':'The figures are real. They come from a study by Charig and colleagues, published in 1986.',
-'two-envelopes':'In this game the smaller sum is anything from 10 to 100.'
+'two-envelopes':'“But I’ve opened mine, and it’s 40.” Then the other holds 20 or 80, but not always with equal chances. That depends on how the envelopes were filled. In this game the smaller sum is anything from 10 to 100.'
 };

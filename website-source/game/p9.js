@@ -47,7 +47,7 @@ add(
  odds:o=>{let a=0,c=0;for(let x=10;x<=100;x++){a+=1.5*x;c+=((x<+o.t?2*x:x)+(2*x<+o.t?x:2*x))/2}return[a/91,a/91,c/91]},
  async play(u){const x=10+R(91),b=R(2),m=b?2*x:x,y=b?x:2*x;u.show(row(chip('✉','env'),chip('✉','env')));u.say('Pick an envelope.');await u.ask(['Left','Right']);u.show(row(chip(m,'env hit'),chip('✉','env')));u.say(`Yours holds ${m}. Keep it or swap?`);const c=await u.ask(['Keep','Swap']);u.show(row(chip(m,'env'+(c?'':' hit')),chip(y,'env'+(c?' hit':''))));u.end(c,c?y:m,(c?y>m:m>y)?'You ended up with the bigger one.':'The other one was bigger.')},
  w:'Half or double looks like a bargain: lose 50 or gain 100. But the same argument would tell you to swap back straight afterwards, and that can’t be right.',
- s:'If the envelopes hold 40 and 80, swapping either gains you 40 or loses you 40. Same amount, same chance. The mistake was treating “half” and “double” as if they started from the same sum.',
+ s:'Give the other envelope to a friend. She can do the same sum, so you both expect to gain 25% by swapping. But swapping adds no money: whatever you gain, she loses. So the sum must be wrong. If the envelopes hold 40 and 80, you either gain 40 or lose 40, with the same chance. “Double” happens only when you hold the 40, and “half” only when you hold the 80.',
  l:'When an argument proves something silly, don’t accept the silliness. Hunt for the step that cheated.',
  f:'If you see the amount and know the range, you can do better. Here a small amount is probably the smaller envelope. Try “swap if low”.'},
 
