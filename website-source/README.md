@@ -22,6 +22,7 @@ No internet connection is needed. Everything the build uses is in this folder.
 | The introduction and explainers | `content.mjs`, and longer passages in `plain2.mjs` |
 | The short ideas at the top of each explainer | `ideas.mjs` |
 | Puzzles | `game/p1.js` to `game/p9.js`, `p10.js`, `p11.js` and `p12.js` (the ones taken off are kept in `removed-puzzles.js`) |
+| “Read more” links | `more.mjs` |
 | Where each later puzzle sits in the list | `order.js` |
 | The small print under some puzzles | `notes.mjs` |
 | The thirty "Same idea, new disguise" questions | `again.js` |

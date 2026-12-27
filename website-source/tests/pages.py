@@ -23,7 +23,7 @@ with P() as pw:
             for a in g.evaluate('[...document.querySelectorAll("a[href]")].map(a=>a.href)'):
                 f,_,q=a.replace('file://','').partition('#')
                 f=f.split('?')[0]
-                if not os.path.exists(f):er.append(p+' dead '+a)
+                if not a.startswith('http') and not os.path.exists(f):er.append(p+' dead '+a)
                 if q and ids and q not in ids and False:er.append('dead # '+a)
         g.goto('file://'+D+'introduction.html');
     print(g.evaluate('document.fonts.ready.then(()=>[...document.fonts].map(f=>f.family+f.weight+f.status).join())'))

@@ -108,7 +108,7 @@ function why(){
   const res=t===null?`<p class="ans">${skip?'':`You said “${said(p,g)}”. `}${p.note}</p>`:pct?(skip?'':bar('You said',g,'var(--faint)',m.gs))+bar('It is',t,'var(--c2)',asFrac(t)):`<p class="ans">${skip?'':`You said: ${said(p,g)}. `}The answer: <b>${p.g[0]==='c'?said(p,t):(p.g[4]?'about ':'')+said(p,t)}</b>.</p>`;
   const d=Math.round(t),pct100=pct&&d>0&&d<100?`<div class="hundred">${dots(100,i=>i<d?'gold':'dim')}<small>Out of 100 ${p.unit}, about ${d}</small></div>`:'';
   const part=(h,x)=>x?`<div><h3>${h}</h3><p>${x}</p></div>`:'';
-  w.innerHTML=`<h2>${head}</h2>${res}<div class="parts">${part('Why it feels wrong',p.w)}${part('The way to see it',p.s)}${part('Where you’ll meet it',p.l)}${part('What if?',p.f)}</div>${PAGE.note?`<p class="small">${PAGE.note}</p>`:''}${see?'<section id="see"></section>':pct100}${PAGE.again?'<section id="again"></section>':''}${PAGE.explain.length?`<p class="deeper">The idea behind it: ${links(' and ')}.</p>`:''}`;
+  w.innerHTML=`<h2>${head}</h2>${res}<div class="parts">${part('Why it feels wrong',p.w)}${part('The way to see it',p.s)}${part('Where you’ll meet it',p.l)}${part('What if?',p.f)}</div>${PAGE.note?`<p class="small">${PAGE.note}</p>`:''}${see?'<section id="see"></section>':pct100}${PAGE.again?'<section id="again"></section>':''}${PAGE.explain.length?`<p class="deeper">The idea behind it: ${links(' and ')}.</p>`:''}${PAGE.more?`<p class="small">${PAGE.more}</p>`:''}`;
   if(see)SEE.mount($('see'),p.id);
   again();
 }
