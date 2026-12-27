@@ -1,21 +1,18 @@
-import fs from 'fs';import vm from 'vm';import{INTRO,EXP}from'./content.mjs';import{PLUS}from'./plain2.mjs';import{SHORT}from'./ideas.mjs';import{NOTES}from'./notes.mjs';import{MORE,MOREX,line}from'./more.mjs';
-/* more puzzles for each explainer's list */
-const ALSO={'does-it-look-random':['seven-shuffles','record-years'],'at-random':['bigger-number'],'how-you-know':['numbered-taxis','bigger-number'],'better-in-every-group':['two-bags','ice-cream','doubled-risk'],'chains-and-backups':['beat-the-champion','quiz-order','dinner-on-time','overbooked'],'more-ways':['seventh-game'],'random-walks':['two-umbrellas'],'what-averages-hide':['quiz-order','surname','average-pay'],'how-much-to-stake':['surname'],'hats-and-e':['record-years'],'who-gets-counted':['numbered-taxis','old-houses','opinion-poll']};
+import fs from 'fs';import vm from 'vm';import{INTRO,EXP,SHORT,NOTES,MORE,MOREX,TEN}from'./shared.mjs';import{line}from'./more.mjs';
 /* ---- two things to fill in ----
    SITE: the web address once the site is online, such as 'https://example.com/'. It adds full links for search engines and shared posts.
    CONTACT: an email address or web link for mistakes. The About page shows a line for it only when this is filled in. */
 const SITE='https://mihirnani.github.io/probability-through-puzzles/',CONTACT='';
 
-for(const[s,L]of Object.entries(PLUS)){const e=EXP.find(e=>e.slug===s);if(!e)throw s;for(const[h,t]of L){if(!h){const i=e.body.search(/\n+\*This page is about/);e.body=i<0?e.body.trimEnd()+'\n\n'+t:e.body.slice(0,i)+'\n\n'+t+e.body.slice(i);continue}const k='\n## '+h+'\n';if(!e.body.includes(k))throw s+': '+h;e.body=e.body.replace(k,()=>'\n'+t+'\n'+k)}}
 process.chdir(decodeURIComponent(new URL('.',import.meta.url).pathname));/* works from wherever this folder is */
 const S='game/',rd=f=>fs.readFileSync(f,'utf8'),W=(f,t)=>fs.writeFileSync('dist/'+f,t);
 for(const d of['explainers','assets/puzzles','puzzles'])fs.mkdirSync('dist/'+d,{recursive:true});
 const cx=vm.createContext({Math,console});vm.runInContext(['lib',...[1,2,3,4,5,6,7,8,9].map(i=>'p'+i)].map(f=>rd(S+f+'.js')).join('\n')+rd('p10.js')+rd('p11.js')+rd('p12.js')+rd('order.js')+';this.ALL=ALL;this.CH=CH',cx);
 const{ALL,CH}=cx,COUNT=ALL.length,LAB=n=>n,by=id=>{const p=ALL.find(p=>p.id===id);if(!p)throw'no puzzle '+id;return p};
 const inl=s=>s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/(\d) per cent/g,'$1&nbsp;per&nbsp;cent');
-for(const[s,l]of Object.entries(ALSO))EXP.find(e=>e.slug===s).p.push(...l.map(i=>by(i).id));
+for(const e of EXP)e.p.forEach(by);
 /* the ten to start with, in order */
-const TEN=['birthday','six-in-four','two-hospitals','after-five-heads','rookie-season','backups','rare-illness','monty','rude-dates','up-50-down-40'];TEN.forEach(by);
+TEN.forEach(by);
 const FT={points:['Stop the game anywhere','Set what each player still needs, then let chance finish it.'],calib:['Announced chances against what happened','Two simulated forecasters, 20,000 days each.'],dice:['Two dice, 36 results','Choose a total and see which results make it.'],overlap:['Counting the double six twice',''],shrink:['News shrinks the world','First die, second die. Everything ruled out fades.'],poker:['Rare hands are rare because few exist',''],birthday:['Fill the room',''],screen:['A thousand people take the test','One dot is one person.'],family:['Same words, different odds',''],backups:['Chains get weaker, backups get stronger',''],select:['The interview room makes the pattern','Each dot is an applicant, with both scores drawn separately at random.'],match:['Two very different chances',''],meet:['Will they meet?',''],needle:['Drop the needles',''],drown:['Watch the share settle and the surplus wander',''],lead:['Ten races, one fair coin',''],roulette:['Doubling 100 coins at roulette',''],collect:['The last few cost the most','How many cards each new one took.'],pete:['The doubling game',''],stake:['A coin that favours you','60% heads, even money, 100 rounds. Each step on the left is a thousandfold.'],fake:['Fool the coin',''],benford:['Real numbers start low',''],simpson:['Change who gets which treatment','Success rates from the 1986 study.'],hatmatch:['Hand back the hats',''],dutch:['Selling Asha a certain loss',''],urn:['Bags that make up their own minds','Share of red as the draws go on.'],bus:['You land in the long gap','Each dot is you, turning up at random.']};
 const at=s=>s.replace(/&(?!\w+;)/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const page=(up,title,desc,cur,main,extra='',id='',file='')=>`<!DOCTYPE html>

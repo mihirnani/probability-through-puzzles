@@ -15,6 +15,10 @@ The finished site is in `docs`, at the top of this repository. This folder is wh
 
 No internet connection is needed. Everything the build uses is in this folder.
 
+## The terminal version
+
+The `cli` folder, beside this one, plays the same puzzles in a terminal. It reads them from here, so there is nothing to build. Run `node cli` from the top folder.
+
 ## What to edit
 
 | To change | Edit |
