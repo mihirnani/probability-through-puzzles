@@ -8,14 +8,8 @@ add(
  w:'Tails feels owed. We know heads and tails even out, so we expect the coin to start working on it.',
  s:'The coin has no notebook. It lands exactly as it would have if you’d walked in just now and seen nothing.',
  l:'“We’ve had three girls, the next must be a boy.” Same coin, same missing notebook.',
- f:'Then how do things even out? Not by payback. Five extra heads simply become unnoticeable among the next thousand flips.'},
+ f:'Roulette is the same: five blacks in a row don’t make red due. Then how do things even out? Not by payback. Five extra heads simply become unnoticeable among the next thousand flips.'},
 
-{id:'red-is-due',t:'Is red due?',q:'Roulette has landed on black five times running. Is betting on red now better than betting at any other time?',g:['c',['Better','The same','Worse'],1],act:'Watch the wheel',unit:'bets',n:['After 5 blacks','Any time'],k:['memory'],
- go(o,S){const sp=()=>{const x=R(37);return x===0?0:x<=18?1:2},h=[];let r=0;while(r<5){const x=sp();if(S)h.push(x);r=x===2?r+1:0}const a=sp(),b=sp(),c=x=>ball(x===1?RED:x===2?'#141b1d':GRN,'',x===0?'0':'');S&&S(gp('The wheel so far',h.slice(-9).map(c))+side(gp('Next spin',c(a)),gp('Some other spin',c(b))),a===1?'Red! It would have been, or not, anyway.':'Not red.');return[+(a===1),+(b===1)]},odds:()=>[18/37,18/37],
- w:'Casinos put up boards showing the last results, because they know we’ll see patterns in them.',
- s:'Send in someone who hasn’t seen the board. They have exactly the same chance as you. The board tells you about spins that are over.',
- l:'In 1913 a wheel in Monte Carlo is said to have landed on black 26 times in a row, while players lost fortunes betting on red.',
- f:'Notice both lines settle just under half. That’s the green zero, and it’s how the casino gets paid.'},
 
 {id:'fake-flips',t:'Spot the faked coin flips',q:'One row is 40 real flips. The other was faked by someone trying to look random, who switches sides 70% of the time. If you always call the row with the longer streak “real”, how often are you right?',g:['%'],unit:'pairs',n:['Right'],k:['clump'],
  o:[['s','The faker switches sides',[['0.6','60% of the time'],['0.7','70% of the time'],['0.8','80% of the time']],'0.7']],
@@ -41,7 +35,7 @@ add(
  go(o,S){const a=rep(15,()=>R(2)),b=rep(45,()=>R(2)),x=sum(a),y=sum(b);S&&S(side(gp('Small: '+pc(x/15,0)+' boys',dots(15,i=>a[i]?'bad':'ok',9)),gp('Big: '+pc(y/45,0)+' boys',dots(45,i=>b[i]?'bad':'ok',9))),x>9||y>27?`Over 60% at the ${x>9&&y>27?'small and the big one':x>9?'small one':'big one'}.`:'Neither went over 60%.');return[+(x>9),+(y>27)]},
  odds:()=>[binSum(15,.5,k=>k>9),binSum(45,.5,k=>k>27)],
  w:'Both average half boys, so most people say “about the same”. Kahneman and Tversky first asked this question in 1972.',
- s:'Shrink it right down. A hospital with one birth a day has 100% boys or 0% every single day. The fewer the births, the wilder the percentages.',
+ s:'Shrink it right down. A hospital with one birth a day has 100% boys or 0% every single day. The fewer the births, the wilder the percentages. Over a year, the small one has about 55 such days and the big one about 25.',
  l:'The safest and the most dangerous small towns, the best and worst small schools: top and bottom of the rankings are full of small places, for the same reason.',
  f:'When you see an extreme percentage, ask “out of how many?” first.'},
 
@@ -50,7 +44,7 @@ add(
  go(o,S){const f=n=>{let h=0;for(let i=0;i<n;i++)h+=U()<.5;return h},a=f(10),b=f(1000),w=+o.w+1e-9;S&&S(side(gp('10 flips',big(a,'heads')),gp('1,000 flips',big(b,'heads'))),`That’s ${pc(a/10,0)} and ${pc(b/1000)} heads.`);return[+(Math.abs(a/10-.5)<=w),+(Math.abs(b/1000-.5)<=w)]},
  odds:o=>[10,1000].map(n=>binSum(n,.5,k=>Math.abs(k/n-.5)<=+o.w+1e-9)),
  w:'We’re told things even out in the long run, so more flips should land on half more often.',
- s:'With 1,000 flips there are hundreds of near misses to land on: 499, 503, 488. The dartboard gets finer, so the exact centre is harder to hit.',
+ s:'With 1,000 flips there are hundreds of near misses to land on: 499, 503, 488. The dartboard gets finer, so the exact centre is harder to hit. Ten flips land exactly on half about 1 time in 4. A thousand flips do it 1 time in 40.',
  l:'This is what the law of large numbers does and doesn’t say. The percentage gets closer to half. The count drifts further from exact balance.',
  f:'Switch to “within 5 points of half” and the answer flips completely.'},
 
@@ -83,7 +77,7 @@ add(
  o:[['t','The coach reacts to',[['50','anything below or above average'],['10','only the worst and best tenth']],'50']],
  go(o,S){const t=+o.t,a=U()*t,b=U()*100,c=100-U()*t,d=U()*100;S&&S(side(gp('Shouted at',big(`${Math.round(a)} → ${Math.round(b)}`,b>a?'better':'worse')),gp('Praised',big(`${Math.round(c)} → ${Math.round(d)}`,d<c?'worse':'better'))),b>a&&d<c?'It looks as if shouting works and praise backfires.':'Not so clear this time.');return[+(b>a),+(d<c)]},odds:o=>[1-o.t/200,1-o.t/200],
  w:'The coach’s experience is real: shouting is usually followed by improvement, and praise by a slip.',
- s:'After a terrible score, there’s simply more room above than below. The next try would have been better if the coach had whispered, sung or gone home.',
+ s:'After a terrible score, there’s simply more room above than below. The next try would have been better if the coach had whispered, sung or gone home. A below-average score is about 25, typically, and a fresh try beats 25 three times in four.',
  l:'Kahneman told of flight instructors who drew exactly this lesson. The same trap flatters cold remedies: we take them when we feel worst, just before we’d feel better anyway.',
  f:'Let the coach react only to the worst tenth. Now shouting “works” 95% of the time.'},
 
@@ -91,7 +85,7 @@ add(
  o:[['n','Managers',[['100','100'],['1000','1,000'],['5000','5,000']],'1000']],
  go(o,S){let left=0;const n=+o.n,y=Array(11).fill(0);for(let i=0;i<n;i++){let r=R(1024);if(r===1023)left++;if(S){let k=0;while(k<10&&r&1){r>>=1;k++}for(let j=0;j<=k;j++)y[j]++}}S&&S(row(y.map((v,i)=>chip(`<b>${num(v)}</b> after ${i}`,i===10&&v?'hit':''))),left?`${plural(left,'manager')} with ten perfect years, by luck alone.`:'Nobody made it to ten this time.');return[+(left>0)]},odds:o=>[1-(1-1/1024)**o.n],
  w:'Ten years without a miss: surely that’s skill. For one person named in advance, luck would do it once in 1,024.',
- s:'It’s a knockout tournament. Half drop out each year, and a tournament with 1,000 entrants tends to have a winner. You only hear from the winner.',
+ s:'It’s a knockout tournament. Half drop out each year, and a tournament with 1,000 entrants tends to have a winner. You only hear from the winner. Halve 1,000 ten times and about one is left, on average. Some tournaments end with two or three perfect records, so others end with none: about 38 in 100.',
  l:'S&P’s regular scorecards often find past winners repeating about as rarely as chance would predict, though results vary by year and by type of fund.',
  f:'Before you’re impressed by a record, ask how many people were trying.'},
 
@@ -99,7 +93,7 @@ add(
  o:[['n','Artists',[['5','5'],['10','10'],['20','20']],'10']],
  go(o,S){const n=+o.n,a=rep(10,()=>R(n)),w=+a.some((x,i)=>i&&x===a[i-1]);S&&S(row(a.map((x,i)=>ball(`hsl(${x*360/n} 34% 66%)`,(i&&x===a[i-1])||x===a[i+1]?'hit':'','ABCDEFGHIJKLMNOPQRST'[x]))),w?'Back to back!':'No repeats next to each other.');return[w]},odds:o=>[1-((o.n-1)/o.n)**9],
  w:'Random should mean well mixed, so two in a row sounds like a bug.',
- s:'To avoid repeats, every new song has to dodge the last one, nine times running. A truly random player isn’t trying to dodge.',
+ s:'To avoid repeats, every new song has to dodge the last one, nine times running. A truly random player isn’t trying to dodge. Each dodge works 9 times in 10. Of 100 playlists, 90 survive the first dodge, then 81, then 73, and only 39 survive all nine.',
  l:'Music apps have said they changed shuffle to be less random, because listeners complained that real randomness didn’t feel random.',
  f:'Even with 20 artists, you get a repeat more than a third of the time.'}
 );

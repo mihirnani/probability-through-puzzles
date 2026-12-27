@@ -73,6 +73,6 @@ add(
  go(o,S){const h=R(2);this.buf??=[];let w;if(S){const x=w=h?[1]:[0,0];S(row(co(h?'H':'T'))+row(x.map((_,i)=>ic('bed','var(--obj)','xl',i?'wakes again':'wakes'))),h?'Heads. One waking.':'Tails. Two wakings, and she can’t tell them apart.')}else{if(!this.buf.length)this.buf=R(2)?[1]:[0,0];w=this.buf.pop()}return[h,w]},odds:()=>[1/2,1/3],
  w:'It feels as though there must be one correct number. The trouble is hiding in the question: how likely, counted over what?',
  s:'The case for 1 in 2: the coin was fair, and she knew she’d be woken either way, so she has learned nothing. The case for 1 in 3: repeat it 100 times and there are about 150 wakings, and only 50 of them follow heads. Bet on every waking and you should bet on tails.',
- l:'Much of this course comes down to that. Two people can agree on every fact and still give different odds, because they’re counting different things.',
+ l:'Two people can agree on every fact and still give different odds, because they’re counting different things.',
  f:'Both lines in the simulator are right. One counts coin flips, the other counts wakings. Which one would you want to be right about?'}
 );

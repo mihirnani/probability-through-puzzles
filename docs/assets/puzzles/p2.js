@@ -1,13 +1,6 @@
 theme('Several events','Both, either, at least one. Chances combine in ways that surprise almost everybody.');
 const lights=(n,p)=>rep(n,()=>B(p));
 add(
-{id:'two-heads',t:'Two heads in a row',q:'You toss a coin twice. How likely are two heads?',g:['%'],act:'Toss',unit:'tries',n:['Both heads'],k:['and','ways'],
- o:[['n','Tosses, all heads',[['2','2'],['3','3'],['5','5'],['10','10']],'2']],
- go(o,S){const c=rep(+o.n,()=>R(2)),w=+c.every(x=>x);S&&S(row(c.map(x=>co(x?'H':'T'))),w?'All heads!':'Not all heads.');return[w]},odds:o=>[.5**o.n],
- w:'Three results come to mind: two heads, two tails, one of each. That suggests a third each.',
- s:'Imagine 100 people tossing. About 50 get heads first. Only they can still make it, and half of those 50 get heads again. That leaves 25.',
- l:'Every extra “and” shrinks the crowd still standing. A plan that needs three lucky breaks is a long shot even if each break is likely.',
- f:'Set it to 10 tosses. Halving ten times leaves about 1 person in 1,000.'},
 
 {id:'at-least-one',t:'At least one head in two',q:'You toss a coin twice. How likely is at least one head?',g:['%'],act:'Toss',unit:'tries',n:['At least one head'],k:['never'],
  o:[['n','Tosses',[['2','2'],['3','3'],['5','5'],['10','10']],'2']],
@@ -25,22 +18,7 @@ add(
  l:'A French gambler, the Chevalier de Méré, is said to have made steady money on this very bet in the 1600s. An edge of 2 points is plenty if you play all night.',
  f:'With 6 rolls you still miss about a third of the time.'},
 
-{id:'double-six',t:'A double six in 24 rolls',q:'You roll two dice, 24 times. Is a double six more likely than not?',g:['c',['Yes, just over half','No, just under half','Exactly half'],1],act:'Roll them all',unit:'tries',n:['A double six'],k:['never'],
- o:[['n','Rolls of the pair',[['24','24'],['25','25'],['36','36']],'24']],
- go(o,S){let w=0;const a=[];for(let i=0;i<o.n;i++){const x=die(),y=die();if(x===6&&y===6)w=1;if(S)a.push(chip(x+'·'+y,x===6&&y===6?'hit':''))}S&&S(row(a),w?'Double six!':'No double six.');return[w]},odds:o=>[1-(35/36)**o.n],
- w:'A six in 4 rolls is a good bet. A double six is six times rarer, so six times the rolls, 24, should be just as good. That’s the reasoning that is said to have cost the Chevalier de Méré money.',
- s:'Being six times rarer doesn’t scale perfectly. The two bets sit on either side of the halfway line: 51.8% and 49.1%.',
- l:'This puzzle was passed to Pascal, whose letters with Fermat in 1654 helped found probability theory.',
- f:'One more roll, 25, tips it past half.'},
 
-{id:'two-aces',t:'Two aces',q:'A tiny pack holds 4 aces and 4 kings. You draw two cards. Are two aces more likely if you put the first card back?',g:['c',['Yes, put it back','No, keep it out','Makes no difference'],0],act:'Draw both ways',unit:'tries',n:['Put back','Kept out'],k:['and','clue'],
- o:[['n','The pack',[['8','4 aces, 4 kings'],['52','Full pack of 52']],'8']],
- go(o,S){const n=+o.n,p=()=>R(n),a=p(),b=p(),c=p();let d;do d=p();while(d===c);const v=i=>i<4?ca(1,i):n===8?ca(13,i-4):ca(2+(i-4)%12,(i-4)>>2&3),x=+(a<4&&b<4),y=+(c<4&&d<4);S&&S(side(gp('Put back',v(a),v(b)),gp('Kept out',v(c),v(d))),x||y?`Two aces ${x&&y?'both ways':x?'when put back':'when kept out'}!`:'No pair of aces.');return[x,y]},
- odds:o=>[(4/o.n)**2,4/o.n*3/(o.n-1)],
- w:'It’s the same pack and the same two draws, so why would it matter?',
- s:'Once an ace is in your hand it isn’t in the pack. The second draw faces a pack that’s a little poorer in aces.',
- l:'Picking people for a team, seats on a train, toys in a box: whenever you take without replacing, each pick changes the next.',
- f:'Try the full pack. The gap in chance is tiny, but keeping the ace still makes the pair noticeably rarer (0.45% against 0.59%).'},
 
 {id:'socks',t:'Matching socks in the dark',q:'A drawer holds 10 black and 10 white socks, all loose. In the dark, how many must you grab to be certain of a matching pair?',g:['#',2,20,3,0,'socks'],act:'Grab socks',unit:'mornings',n:['Matching pair'],k:['ways'],
  o:[['n','Socks you grab',[['2','2'],['3','3']],'2']],
@@ -50,13 +28,6 @@ add(
  l:'The same thought proves that two people in any big city have exactly the same number of hairs on their heads.',
  f:'Grab only 2 and you match a little under half the time, because the first sock has left its colour one short.'},
 
-{id:'traffic-lights',t:'Five traffic lights, all green',q:'Your route has five traffic lights. Each is green 4 times in 5, independently. How often do you sail through all five?',g:['%'],act:'Drive',unit:'trips',n:['All green'],k:['and'],
- o:[['p','Each light is green',[['0.5','half the time'],['0.8','4 times in 5'],['0.9','9 times in 10']],'0.8']],
- go(o,S){const l=lights(5,+o.p),w=+l.every(x=>x);S&&S(row(l.map(x=>ball(x?GRN:RED,'lg'))),w?'All green!':`Stopped at ${plural(5-sum(l),'light')}.`);return[w]},odds:o=>[o.p**5],
- w:'Every light is likely to be green, so the whole trip feels likely too.',
- s:'Send 100 cars. At each light a fifth of those left have to stop: 80 get through, then 64, 51, 41, and finally 33.',
- l:'Projects run late for this reason. Each step is probably fine, and all of them being fine probably isn’t.',
- f:'Even at 9 times in 10, you stop somewhere on 4 trips out of 10.'},
 
 {id:'rainy-weekend',t:'50% rain Saturday, 50% Sunday',q:'There’s a 50% chance of rain on Saturday and 50% on Sunday, and the days don’t affect each other. How likely is rain at some point in the weekend?',g:['%'],act:'Live a weekend',unit:'weekends',n:['Some rain'],k:['never','link'],
  o:[['c','The two days are',[['i','unrelated'],['s','always the same'],['d','always opposite']],'i']],
@@ -70,7 +41,7 @@ add(
  o:[['c','Failures caused by shared power cuts',[['0','none'],['0.02','a fifth'],['0.05','half']],'0.05']],
  go(o,S){const c=+o.c,q=(.1-c)/(1-c),z=B(c),a=z||B(q),b=z||B(q);S&&S(side(gp('Main pump',ball(a?RED:GRN,'lg',a?'✕':'✓')),gp('Backup',ball(b?RED:GRN,'lg',b?'✕':'✓'))),z?'Power cut. Both down.':a&&b?'Both failed by bad luck.':a||b?'One failed, the other coped.':'Both running.');return[+(a&&b)]},odds:o=>{const c=+o.c,q=(.1-c)/(1-c);return[c+(1-c)*q*q]},
  w:'One in ten, twice, is one in a hundred. That sum quietly assumes the two pumps have nothing in common.',
- s:'A second umbrella is no help if both are in the car you left at home. A backup only protects you from troubles it doesn’t share.',
+ s:'A second umbrella is no help if both are in the car you left at home. A backup only protects you from troubles it doesn’t share. Out of 100 days, about 5 bring a power cut that stops both pumps. Two separate breakdowns on the same day add hardly anything.',
  l:'Spare generators in the same flooded basement, two copies of a file on the same laptop, investments that all fall together.',
  f:'Remove the shared power cuts and the risk drops from about 5% to 1%. The best upgrade isn’t a third pump, it’s a separate power supply.'},
 
@@ -78,7 +49,7 @@ add(
  o:[['n','Steps',[['20','20'],['100','100'],['300','300']],'20'],['p','Each step works',[['0.99','99%'],['0.999','99.9%']],'0.99']],
  go(o,S){const l=rep(+o.n,()=>B(+o.p)),w=+l.every(x=>x);S&&S(dots(+o.n,i=>l[i]?'ok':'bad'),w?'Perfect run.':`${plural(+o.n-sum(l),'step')} went wrong.`);return[w]},odds:o=>[o.p**o.n],
  w:'99% sounds like “always”, and twenty times “always” should still be “always”.',
- s:'Each step lets 1 run in 100 slip away. Twenty steps give failure twenty separate chances to find you.',
+ s:'Each step lets 1 run in 100 slip away. Twenty steps give failure twenty separate chances to find you. That costs about 18 runs in 100. It isn’t quite 20, because a run that has already gone wrong can’t be spoiled again.',
  l:'Hospitals and airlines use checklists for this reason: when there are many steps, “very careful” isn’t careful enough.',
  f:'With 100 steps, most runs contain a mistake. Now make each step 99.9% safe and see how much that buys.'},
 
@@ -93,7 +64,7 @@ add(
  o:[['n','People',[['100000','100,000'],['1000000','1 million'],['5000000','5 million']],'1000000']],
  go(o,S){const h=hits(+o.n,1e-6);S&&S(row(h?rep(Math.min(h,12),()=>ic('person',GLD,'lg hit')):ic('person','var(--faint)','lg')),h?`It happened to ${h===1?'one person':h+' people'} today.`:'Nobody today.');return[+(h>0)]},odds:o=>[1-(1-1e-6)**o.n],
  w:'One in a million is shorthand for “never”. For you, today, it nearly is.',
- s:'You hold one ticket and the city holds a million. The papers don’t report the 999,999 people it didn’t happen to.',
+ s:'You hold one ticket and the city holds a million. The papers don’t report the 999,999 people it didn’t happen to. On average it happens to one person a day. But some days it happens to two or three, so other days must have nobody: about 37 days in 100.',
  l:'Somebody wins the lottery, dreams of a friend who then calls, meets a neighbour abroad. Amazing for them, routine for the world.',
  f:'With 5 million people it happens almost every day.'},
 
@@ -110,7 +81,7 @@ add(
  go(o,S){const a=B(.4),n=+o.n,need=(n+1)/2,g=[];let w=0,l=0;while(w<need&&l<need){const x=B(.4);x?w++:l++;if(S)g.push(ball(x?GLD:'var(--faint)','sm',x?'W':'L'))}const b=+(w===need);S&&S(side(gp('One game',ball(a?GLD:'var(--faint)','',a?'W':'L')),gp('Longer match',g)),`One game: ${a?'won':'lost'}. Longer match: ${b?'won':'lost'}.`);return[a,b]},
  odds:o=>[.4,binSum(+o.n,.4,k=>k>+o.n/2)],
  w:'More games feels like more chances to win.',
- s:'More games also means more chances for skill to show. Luck is the underdog’s friend, and a long match drowns it out.',
+ s:'More games also means more chances for skill to show. Luck is the underdog’s friend, and a long match drowns it out. Your 40% for one game drops to about 35% for best of three.',
  l:'Cup upsets happen in single matches, and league champions are rarely flukes. If you’re the favourite, ask for the long version.',
  f:'In a best of 25, your 40% shrinks to about 15%.'}
 );

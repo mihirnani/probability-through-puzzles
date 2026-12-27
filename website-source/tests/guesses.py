@@ -9,7 +9,7 @@ with P() as pw:
     for i in ids:
         g.goto(U+'puzzles/'+i+'.html');assert g.is_disabled('#gok') and g.input_value('#gtx')=='',i
         assert g.evaluate('document.documentElement.scrollWidth<=innerWidth'),i
-    g.goto(U+'puzzles/rolling-six.html')
+    g.goto(U+'puzzles/friends-together.html')
     for t in['1/6','1 in 6','1 out of 6','17%','17','0.17','.17','0,17','17 percent','100','0','1','0.5%','120','1/0','abc','5/4','1/','','1 / 6']:
         g.fill('#gtx',t);print(repr(t).ljust(14),'ok ' if g.is_enabled('#gok') else 'no ',g.inner_text('#gout'),'| slider',g.input_value('#gin'))
     g.fill('#gtx','1/6');g.press('#gtx','Enter');print(g.inner_text('#yours'));g.click('#tell');print(g.inner_text('#whybox h2 >> nth=0'),'|',[x.replace('\n',' ') for x in g.locator('.cmp').all_inner_texts()]);assert g.evaluate('document.documentElement.scrollWidth<=innerWidth')

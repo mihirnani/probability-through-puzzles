@@ -1,4 +1,4 @@
-/* thirty follow-ups: a familiar idea in a new disguise. [question, choices, the right one, what each choice shows, the idea] */
+/* follow-ups: a familiar idea in a new disguise. [question, choices, the right one, what each choice shows, the idea] */
 const AGAIN={
 'six-in-four':['Each month there’s a 1 in 50 chance you’ll drop your phone and break it. How likely are you to break it at some point in the next 50 months?',['It’s certain','About 64%','About 2%'],1,
  'You’d expect one break in 50 months, on average. But some people have two or three, so others must have none. To dodge it you need 50 safe months in a row, and that happens about 36% of the time.','Ask how likely it is to happen never. The rest is the chance of at least once.'],
@@ -40,7 +40,7 @@ const AGAIN={
  'There were four equally likely results: both, only the first, only the second, neither. Her answer rules out “neither”. Three are left, and one of them is “both”.','Cross out what the answer rules out, then count what’s left.'],
 'monty-forgets':['On a TV show, one of 26 sealed boxes holds the big prize. You’re given one at random. You then open 24 of the others, picking blindly, and by luck the prize isn’t in any of them. Should you swap your box for the last one?',['Yes, swapping is far better','No, keep your own','It makes no difference'],2,
  'Nobody was steering you away from the prize. You could easily have opened it, and most of the time you would have. That you didn’t is equally good news for both boxes left. It’s 50–50.','Luck and knowledge can show you the same thing and mean different things.'],
-'lie-detector':['A checker for copied essays catches 90% of the cheats and wrongly flags 5% of the honest pupils. It reads 2,000 essays, 40 of them copied. Of the essays it flags, how many are honest?',['About 5%','About a quarter','Nearly three-quarters'],2,
+'smoke-alarm':['A checker for copied essays catches 90% of the cheats and wrongly flags 5% of the honest pupils. It reads 2,000 essays, 40 of them copied. Of the essays it flags, how many are honest?',['About 5%','About a quarter','Nearly three-quarters'],2,
  'It catches 36 of the 40 cheats. It also flags 5% of the 1,960 honest essays, which is 98. So 98 of the 134 flagged essays are honest work.','A small error rate on a big group beats a high hit rate on a small one.'],
 'safe-negative':['You’re 80% sure your keys are in your coat. You search it, and you’re the sort of searcher who finds things nine times in ten. No keys. How likely are they still to be in the coat?',['Nearly zero','About 30%','Still about 80%'],1,
  'Picture 100 such mornings. On 20 the keys were never in the coat. On 80 they were, and you’d miss them on 8 of those. So of the 28 mornings when you find nothing, they’re in the coat on 8.','Not finding something is evidence, but only as good as your search.'],
@@ -59,5 +59,29 @@ const AGAIN={
 'average-speed':['You spend 100 coins on rice every month. One month it costs 5 a kilo, the next month 20. What did you pay per kilo, on average?',['12.5','8','More than 12.5'],1,
  'At 5 you get 20 kilos, and at 20 you get only 5. That’s 25 kilos for 200 coins, or 8 a kilo. Spending the same sum each time means buying more when it’s cheap.','Ask what you’re averaging over: the months, or the kilos.'],
 'nobody-wins':['A typist makes one mistake per page on average, scattered at random. How many of her pages have no mistakes at all?',['Almost none','About a third','About half'],1,
- 'About 37% of them. Some pages have two mistakes, or three, and those have to be balanced by pages with none, or the average would be more than one.','“One on average” still leaves plenty of noughts.']
+ 'About 37% of them. Some pages have two mistakes, or three, and those have to be balanced by pages with none, or the average would be more than one.','“One on average” still leaves plenty of noughts.'],
+'slower-queue':['A shop has five tills, all equally quick on average. In 100 visits, about how often will you pick the fastest one?',['About 50 times','About 20 times','About 5 times'],1,
+ 'One of the five is the fastest each time, and it’s yours one time in five. That isn’t bad luck. It’s what choosing fairly looks like.','Being beaten by somebody is normal when there are many others.'],
+'doubled-risk':['A pill cuts the risk of a heart attack by a quarter, from 4 people in 100 to 3 in 100. If 100 people take it, how many avoid a heart attack because of it?',['1','25','75'],0,
+ 'Without the pill, 4 of the 100 have a heart attack. With it, 3 do. One person is helped, and we can’t tell which one. That may still be worth it, but it isn’t 25.','Ask for the numbers out of 100 people, with and without.'],
+'dinner-on-time':['A parcel needs four things from four suppliers. Each supplier is on time 9 times in 10. How often does the parcel go out on time?',['About 90% of the time','About 66% of the time','About 40% of the time'],1,
+ 'Of 100 parcels, the first supplier leaves 90 on time, the second 81, the third 73 and the fourth 66.','If you need everybody, everybody’s small delays add up.'],
+'overbooked':['A tiny plane has 10 seats, and the airline sells 11 tickets. Each passenger turns up 95 times in 100. How often is somebody left behind?',['About 5% of the time','About 25% of the time','About 57% of the time'],2,
+ 'Somebody is left behind only if all 11 turn up. But each of them nearly always does, so all 11 do more than half the time.','Selling a few extra is safer when there are many seats.'],
+'safe-so-far':['A driver has read messages at the wheel for a year without a crash. What does that tell you?',['That it’s safe for him','Very little','That he’s due for a crash'],1,
+ 'Even careless drivers go most years without a crash. So a year without one is what you’d expect whether it’s safe or not. And luck doesn’t keep a list of who’s due.','A quiet spell proves little when trouble is rare anyway.'],
+'opinion-poll':['One poll asks 1,000 people picked at random. Another gets a million replies from visitors to a website. Which gives the better picture of the country?',['The million replies','The random 1,000','They’re equally good'],1,
+ 'The website hears only from its own visitors, and only from those who care enough to reply. A bigger spoon doesn’t help if you never stirred the pot.','How people were chosen matters more than how many.'],
+'the-tonic':['You see a healer when your back is at its worst, and two weeks later it’s better. What would tell you most about whether the healer helped?',['Ask more people who felt better','Compare with people who didn’t go','Ask how the healer does it'],1,
+ 'People go when the pain is at its worst, so most would have felt better soon in any case. Only people who didn’t go can show you how much of it would have happened anyway.','Better than before isn’t the same as better because of it.'],
+'twenty-tests':['A website tries out 40 button colours. None makes any real difference, but purple comes out clearly ahead. What should they do next?',['Use purple everywhere','Test purple again on new visitors','Try 40 more colours'],1,
+ 'With 40 colours, luck alone will push one of them ahead. If purple is really better, it’ll win again. If it was luck, it probably won’t.','Winners found by searching need a second test.'],
+'true-or-false':['The same kind of test now has 100 questions, and you need 60 right to pass. You guess them all. How likely are you to pass?',['About 38%','About 20%','About 3%'],2,
+ 'Guessing gets you about 50 right, give or take five or so. Getting to 60 needs a very lucky day.','The longer the test, the less room there is for luck.'],
+'old-houses':['Songs from the 1970s on the radio seem better than today’s songs. What’s the simplest explanation?',['Music has got worse','Nobody plays the bad old ones any more','Radio stations prefer old songs'],1,
+ 'There were plenty of dull songs then too, and they’ve been forgotten. Today’s dull songs are still around. You’re comparing the best of then with everything from now.','Time is a filter. Ask what it removed.'],
+'ice-cream':['The more fire engines are sent to a fire, the more damage there is afterwards. Why?',['The engines cause damage','Big fires bring both','It’s only chance'],1,
+ 'A big fire needs more engines and does more damage. Send fewer engines to a big fire and you’d have more damage, not less.','When two things rise together, look for a third behind them.'],
+'average-pay':['Can nearly everybody have more legs than average?',['No, that’s impossible','Yes','Only in a small town'],1,
+ 'A few people have one leg or none, and nobody has three. So the average is a tiny bit under two, and nearly everybody is above it.','The average isn’t always in the middle.']
 };

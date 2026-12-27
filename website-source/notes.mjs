@@ -8,7 +8,6 @@ export const NOTES={
 'at-least-one-girl':'I assume that boys and girls are equally likely, and that one birth has no effect on the next.',
 'tuesday-girl':'This holds only because the family was picked for having a girl born on a Tuesday. If a parent simply mentions one, the answer may differ.',
 'monty':'I assume that the host always shows a goat and always offers the switch.',
-'three-prisoners':'If the guard has a choice of names, he picks one at random.',
 'rare-illness':'The numbers are invented for the puzzle. For a real result, talk to a doctor.',
 'safe-negative':'The numbers are invented for the puzzle. For a real result, ask a doctor.',
 'spam-filter':'The figures are invented.',

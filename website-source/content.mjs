@@ -46,7 +46,7 @@ Roll two dice. The totals run from 2 to 12, but they are not eleven equal chance
 
 @fig dice
 
-@try why-seven galileo-dice
+@try why-seven
 
 ## “Or” and “at least one”
 
@@ -72,12 +72,12 @@ Learning something shrinks the world. You cross out whatever no longer fits and 
 
 A coin has no memory. After five heads in a row, the sixth toss is as open as the first. The long run evens out because early streaks get swamped by later tosses, and not because the coin makes up for them.
 
-@try after-five-heads red-is-due
+@try after-five-heads
 
 That is enough to start. The puzzles will take you the rest of the way, and each one ends with a plain explanation of what just happened.`};
 
 export const EXP=[
-{slug:'more-ways',t:'More ways, more likely',q:'Why are some results common and others rare, when every hand is as likely as the next?',p:['flush-or-straight','lottery-123456','shuffled-before','missing-cards','friends-together','galileo-dice','why-seven','four-children'],body:`
+{slug:'more-ways',t:'More ways, more likely',q:'Why are some results common and others rare, when every hand is as likely as the next?',p:['flush-or-straight','lottery-123456','shuffled-before','missing-cards','friends-together','why-seven','four-children'],body:`
 Any particular five cards are exactly as likely as any other five. A royal flush in spades is no rarer than one specific hand of rubbish.
 
 What makes a *kind* of hand rare is how few hands belong to it. There are about 2.6 million different poker hands. Just 40 of them are straight flushes. More than half have nothing at all.
@@ -115,7 +115,7 @@ The same thing happens whenever many items are drawn from a fixed set of possibi
 ## Real birthdays
 
 Births are not spread evenly over the year. That makes a match slightly *more* likely, because people bunch up in the busy months.`},
-{slug:'false-alarms',t:'Why good tests raise false alarms',q:'You test positive. Why might you still probably be well?',p:['detector','rare-illness','second-positive','spam-filter','taxi-witness','safe-negative','smoke-alarm','lie-detector','dna-match','seatbelts'],body:`
+{slug:'false-alarms',t:'Why good tests raise false alarms',q:'You test positive. Why might you still probably be well?',p:['rare-illness','second-positive','spam-filter','taxi-witness','safe-negative','smoke-alarm','dna-match','seatbelts'],body:`
 A disease affects 1 in 100 people. A test catches 90 per cent of those who have it, and wrongly flags 9 per cent of those who don’t. You test positive. How likely is it that you are ill?
 
 Many people say about 90 per cent, and published surveys have found many doctors doing the same. The answer is about 9 per cent.
@@ -132,6 +132,8 @@ How common the thing is before any test is called the base rate. Move it and the
 
 A second positive helps too, as long as it can go wrong for a *different* reason. If something harmless about you set off the first test, it may well set off the second.
 
+Changing your mind by the right amount when news arrives is called *Bayes’ rule*, after Thomas Bayes, an 18th-century English minister.
+
 ## A witness is a test
 
 In a city, 85 per cent of taxis are Green and 15 per cent are Blue. A witness to a hit-and-run says the cab was Blue. Tested in the same light, she gets colours right 80 per cent of the time.
@@ -139,7 +141,7 @@ In a city, 85 per cent of taxis are Green and 15 per cent are Blue. A witness to
 Out of 100 such accidents she would say “Blue” for 12 of the 15 Blue cabs, and wrongly for 17 of the 85 Green ones. So when she says Blue, she is right 12 times in 29, about 41 per cent. Her word is real evidence, since it lifted Blue from 15 to 41 per cent. The cab was still more likely Green.
 
 *This page is about how the arithmetic works. What a real result means for you depends on the test and on you, so ask the doctor who ordered it.*`},
-{slug:'how-you-know',t:'How you found out matters',q:'Why do the same words change the odds by different amounts?',p:['at-least-one-girl','elder-girl','tuesday-girl','meet-a-child','monty','monty-100','monty-forgets','three-prisoners','boxes','which-bag','lost-card','even-six','red-heart','drawing-straws','two-aces'],body:`
+{slug:'how-you-know',t:'How you found out matters',q:'Why do the same words change the odds by different amounts?',p:['at-least-one-girl','tuesday-girl','meet-a-child','monty','monty-100','monty-forgets','boxes','which-bag','even-six','red-heart','drawing-straws'],body:`
 A family has two children. You learn that at least one is a boy. What is the chance that both are?
 
 It depends on how you learned it.
@@ -159,7 +161,7 @@ The host opens a door and shows you a goat. Did he know where the car was? If he
 ## A habit worth having
 
 Before you update on a piece of news, ask: *would I have heard this anyway?* Think about each way the world could be, and how likely it was to send you this particular message. More likely to send it means more likely to be true.`},
-{slug:'chains-and-backups',t:'Chains, backups and shared causes',q:'When can you multiply chances, and when does it mislead you?',p:['chain-of-steps','backups','traffic-lights','two-heads','rainy-weekend','hundred-prisoners','losing-games-win'],body:`
+{slug:'chains-and-backups',t:'Chains, backups and shared causes',q:'When can you multiply chances, and when does it mislead you?',p:['chain-of-steps','backups','rainy-weekend','hundred-prisoners','losing-games-win'],body:`
 Two events are independent when learning that one has happened leaves the chance of the other exactly where it was. For independent events, and only for them, you can multiply.
 
 Multiplying cuts both ways. A chain where every link must hold gets weaker with each link. A set of backups where any one will do gets stronger with each backup, provided they really do fail separately.
@@ -225,7 +227,7 @@ Her convictions were quashed in 2003, chiefly because medical evidence pointing 
 ## The question to ask
 
 When you hear “the chance of this happening by accident is one in a million”, ask: how likely is it under the *other* explanation? And how many chances did it have to happen?`},
-{slug:'at-random',t:'What “at random” means',q:'How do you pick a point at random when there are infinitely many?',p:['uneven-spinner','random-you','meeting-for-coffee','needle-and-floor','broken-stick'],body:`
+{slug:'at-random',t:'What “at random” means',q:'How do you pick a point at random when there are infinitely many?',p:['random-you','meeting-for-coffee','needle-and-floor','broken-stick'],body:`
 With dice you can count. With a dartboard, a moment in the day or a point on a line there are infinitely many possibilities, and counting fails. So you measure instead. A bus comes every 20 minutes and you turn up whenever. The chance of waiting less than 5 minutes is 5 out of 20.
 
 With two random things, length becomes area. Two friends each arrive at a random time between one and two o’clock and wait 15 minutes. Every possible pair of arrival times is a point in a square, and they meet if the point lands in the band along the diagonal.
@@ -246,7 +248,7 @@ What is the chance that you arrive at *exactly* seven and a half minutes past, t
 
 ## Say how you are choosing
 
-“Pick one at random” is only half an instruction. Joseph Bertrand showed in 1889 that asking for a random line across a circle has three sensible answers, because there are three natural ways to choose the line. If two careful people get different answers, check whether they meant the same thing by “random”.`},{slug:'luck-does-not-repay',t:'Luck is drowned, not repaid',q:'If things even out in the long run, isn’t a win due after a run of losses?',p:['after-five-heads','red-is-due','exactly-half','two-hospitals','loaded-coin','coin-toss','rookie-season','does-shouting-work','underdog'],body:`
+“Pick one at random” is only half an instruction. Joseph Bertrand showed in 1889 that asking for a random line across a circle has three sensible answers, because there are three natural ways to choose the line. If two careful people get different answers, check whether they meant the same thing by “random”.`},{slug:'luck-does-not-repay',t:'Luck is drowned, not repaid',q:'If things even out in the long run, isn’t a win due after a run of losses?',p:['after-five-heads','exactly-half','two-hospitals','loaded-coin','rookie-season','does-shouting-work','underdog'],body:`
 On 18 August 1913, at the casino in Monte Carlo, the roulette ball fell on black 26 times in a row. The story goes that gamblers lost fortunes betting on red as the run went on. Red, surely, was overdue.
 
 It wasn’t. The wheel has no memory, and red’s chance on the 27th spin was what it always is.
@@ -420,7 +422,7 @@ Run the same thing backwards, with a tiny chance of loss again and again, and yo
 ## Choosing a flat
 
 It turns up once more in a place you wouldn’t expect. If you must see flats one at a time and decide on the spot, look at the first 37 per cent without taking any, and then take the next one that beats them all. You’ll get the very best one about 37 per cent of the time.`},
-{slug:'what-probability-is',t:'What is a probability, really?',q:'Is a chance a fact about the world, or about what we know?',p:['coin-toss','loaded-coin','chance-of-rain','drawing-pin','sleeping-beauty','random-you','three-prisoners','rolling-six'],body:`
+{slug:'what-probability-is',t:'What is a probability, really?',q:'Is a chance a fact about the world, or about what we know?',p:['loaded-coin','chance-of-rain','drawing-pin','sleeping-beauty','random-you'],body:`
 “The chance of rain is 30 per cent.” Is that something about the sky, or something about the forecaster?
 
 People have argued over this for 350 years, and nobody disputes the arithmetic. They dispute what the numbers are *about*. Each answer is right about something and stuck on something else.

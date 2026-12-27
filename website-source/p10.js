@@ -21,7 +21,7 @@ add(
  bars:{c:rep(9,i=>''+(i+1)),lab:'First digit of the town’s population',e:()=>rep(9,i=>Math.log10(1+1/(i+1)))},
  go(o,S){let v=2e5;for(let i=0;i<12;i++)v*=Math.E*(1-U());while(v<100)v*=10;v=Math.floor(v);const d=+String(v)[0];S&&S(big(num(v),'people live here'),`It starts with a ${d}.`);return[d-1]},
  w:'There are nine possible first digits, so one in nine: 11%.',
- s:'Things that grow, grow by percentages. To get from 1,000 to 2,000 a town must double. To get from 8,000 to 9,000 it needs only an eighth more. So towns spend much longer with a 1 in front.',
+ s:'Things that grow, grow by percentages. To get from 1,000 to 2,000 a town must double. To get from 8,000 to 9,000 it needs only an eighth more. So towns spend much longer with a 1 in front. A town growing steadily from 1,000 to 10,000 spends about 30% of the time in the ones.',
  l:'River lengths, company accounts, electricity bills. This is Benford’s law, and auditors use it: people who invent figures spread the first digits too evenly.',
  f:'It fails for numbers somebody chose or capped, such as phone numbers, ages or prices ending in 99.'},
 
@@ -45,7 +45,7 @@ add(
  o:[['b','The big class has',[['100','100'],['200','200'],['400','400']],'200']],
  go(o,S){const b=+o.b,c=R(8)?20:b,s=R(b+140)<b?b:20;S&&S(side(gp('A random class',big(c,'students')),gp('A random student’s class',big(s,'students'))),s===b?'The student is in the big one.':'The student is in a small one.');return[c,s]},odds:o=>[(+o.b+140)/8,(o.b*o.b+7*400)/(+o.b+140)],
  w:'The college has just told you the average. Why would the students say anything else?',
- s:'The college counts classes. You’re asking people, and most of the people are in the big one. 200 students say “200” while only 140 say “20”.',
+ s:'The college counts classes. You’re asking people, and most of the people are in the big one. 200 students say “200” while only 140 say “20”. Average those 340 answers and you get 126.',
  l:'Trains feel more crowded than the railway’s figures say, because few people are on the empty ones to notice. Neither side is lying.',
  f:'Make the big class 400. The college’s average creeps up. The students’ average leaps.'},
 
@@ -53,7 +53,7 @@ add(
  o:[['s','Slow and fast days',[['45','45 and 75 km/h'],['30','30 and 90 km/h'],['15','15 and 105 km/h']],'30']],
  go(o,S){const v=R(2)?+o.s:120-o.s,t=3600/v;S&&S(row(ic('bus','#f7f2e6','xl'),big(Math.round(t)+' min',v+' km/h')),v<60?'A slow day.':'A fast day.');return[t]},odds:o=>[1800/o.s+1800/(120-o.s)],
  w:'60 km at an average of 60 km/h is one hour. It looks like simple division.',
- s:'A slow day costs you an extra hour. A fast day saves only 20 minutes. They don’t cancel, because you spend much more time going slowly.',
+ s:'A slow day costs you an extra hour. A fast day saves only 20 minutes. They don’t cancel, because you spend much more time going slowly. It’s 40 minutes on a fast day and 120 on a slow one. The average is 80, not 60.',
  l:'Any plan built on “the average case”: average demand, average delay, average crowd. The bad days usually cost more than the good days give back.',
  f:'Spread the speeds further apart. The average speed is still 60, and the trip gets longer and longer.'},
 
@@ -61,7 +61,7 @@ add(
  o:[['w','Each waits',[['5','5 minutes'],['15','15 minutes'],['30','30 minutes']],'15']],
  go(o,S){const w=+o.w,a=60*U(),b=60*U(),m=Math.abs(a-b)<=w;if(S){const x=v=>10+Math.min(60,v)*4.6,bar=(v,y,c)=>`<rect x="${x(v)}" y="${y}" width="${x(v+w)-x(v)}" height="22" rx="4" fill="${c}"/>`,t=v=>'1:'+String(Math.floor(v)).padStart(2,'0');S(sketch('0 0 296 100',`<path d="M10 80H286" stroke="#8a98a3"/>`+[0,15,30,45,60].map(v=>`<path d="M${x(v)} 76V84" stroke="#8a98a3"/><text x="${x(v)}" y="97" text-anchor="middle">${v===60?'2:00':t(v)}</text>`).join('')+bar(a,12,'#c06a33')+bar(b,42,'#2a68b0'),'auto','Each bar is one friend in the café.'),m?'They meet.':'They miss each other.')}return[+m]},odds:o=>[1-(1-o.w/60)**2],
  w:'Each is there for a quarter of the hour, so a quarter sounds right.',
- s:'It works from both sides. You can arrive while your friend is waiting, or your friend can arrive while you are. That nearly doubles the chance.',
+ s:'It works from both sides. You can arrive while your friend is waiting, or your friend can arrive while you are. That nearly doubles the chance. If you arrive in the middle half hour, 30 of the 60 minutes suit you: an even chance. If you arrive right at the start or the end, only 15 do. Over the whole hour that averages out at 44%.',
  l:'Two people on the same train, two ships in the same strait, two messages at the same moment on one line.',
  f:'Wait half an hour each and you’ll meet three times in four. To be 90% sure takes 41 minutes.'},
 
@@ -88,7 +88,7 @@ add(
  bars:{c:['0','1','2','3','4','5+'],lab:'Winners in a draw',e:o=>{const p=rep(5,k=>bin(o.n*1e6,k,1e-6));return[...p,1-sum(p)]}},
  go(o,S){const w=hits(o.n*1e6,1e-6);S&&S(big(w||'None',w===1?'winner':w?'winners':'nobody won'),w?`${plural(w,'winner')} this time.`:'The prize rolls over.');return[Math.min(w,5)]},
  w:'One winner on average sounds like one winner, more or less every time.',
- s:'Some draws have two winners, or three. Those extra winners have to be paid for by draws with none, or the average would be more than one.',
+ s:'Some draws have two winners, or three. Those extra winners have to be paid for by draws with none, or the average would be more than one. It works out at 37 draws in 100 with no winner, 37 with exactly one and 26 with more.',
  l:'“We expect one failure a year” still leaves more than a third of years with none, and about a quarter with two or more. A quiet year doesn’t prove the risk has gone.',
  f:'Sell 3 million tickets. Now nobody wins only 5% of the time, but it still happens.'}
 );

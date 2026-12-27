@@ -15,7 +15,7 @@ add(
  o:[['n','Toys in the set',[['3','3'],['6','6'],['12','12']],'6']],
  go(o,S){const n=+o.n,h=Array(n).fill(0);let c=0,g=0;while(g<n){const x=R(n);c++;if(!h[x]++)g++}S&&S(row(h.map((x,i)=>ball(`hsl(${i*360/n} 34% 66%)`,'lg','×'+x))),`${c} boxes for the full set. One toy turned up ${Math.max(...h)} times.`);return[c]},odds:o=>[o.n*sum(rep(+o.n,i=>1/(i+1)))],
  w:'Six toys, so maybe eight or nine boxes. The first few are so easy that it seems nearly done.',
- s:'The first box always helps. When only one toy is missing, five boxes in six are useless, and that last toy alone takes six boxes on average.',
+ s:'The first box always helps. When only one toy is missing, five boxes in six are useless, and that last toy alone takes six boxes on average. The six waits average 1, 1.2, 1.5, 2, 3 and 6 boxes: 14.7 in all.',
  l:'Football stickers, finding every bug, meeting every neighbour. The last few always take the longest. Swapping with friends is the way out.',
  f:'Double the set to 12 and you need more than double the boxes.'},
 

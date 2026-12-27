@@ -23,7 +23,7 @@ add(
  odds:o=>[.5+.5*{any:101/3,near:1,far:80}[o.h]/99],
  w:'You know nothing about how the numbers were picked, so one number on its own seems to tell you nothing.',
  s:'Think of a secret number of your own, at random. If the card beats it, say “bigger”. If not, say “smaller”. When your secret number happens to fall between the two cards, you’re certain to be right. When it doesn’t, you’re right half the time. Half, plus a bit, is more than half.',
- l:'A random yardstick is better than none. The same trick helps computers decide when to buy, sell or stop without a forecast.',
+ l:'Something can be better than a coin flip even when it looks as if you know nothing. A small edge doesn’t have to be a visible one.',
  f:'Let me pick next-door numbers. Your edge shrinks to half a percentage point, but I can never take it away.'},
 
 {id:'two-bags',t:'Two bags, fifty balls',q:'You have 25 white balls and 25 black ones, and two bags. Put them in any way you like. I’ll pick a bag at random, then a ball from it. What’s the best chance of white you can arrange?',g:['%'],act:'Pick a ball',unit:'picks',n:['White'],k:['mix','question'],
@@ -31,7 +31,7 @@ add(
  go(o,S){const A={one:[1,0,24,25],half:[13,12,12,13],split:[25,0,0,25]}[o.a],b=R(2),W=A[2*b],K=A[2*b+1],w=+(R(W+K)<W);S&&S(side(...[0,1].map(i=>gp(`${i?'Second':'First'} bag: ${A[2*i]} white, ${A[2*i+1]} black`,i===b?ball(w?'#fbfcfd':'#1c2530','lg hit'):ball('var(--faint)','lg')))),w?'White.':'Black.');return[w]},
  odds:o=>[{one:.5+.5*24/49,half:.5*13/25+.5*12/25,split:.5}[o.a]],
  w:'Half the balls are white, so half looks like the ceiling.',
- s:'I choose a bag first, and I choose it fairly whether it holds one ball or 49. So put a single white ball in one bag. Half the time that’s a certain win. The other bag still has 24 whites among 49, almost half.',
+ s:'I choose a bag first, and I choose it fairly whether it holds one ball or 49. So put a single white ball in one bag. Half the time that’s a certain win. The other bag still has 24 whites among 49, almost half. Half of the time a sure white, half of the time nearly even: about 74% in all.',
  l:'Drawing election districts works like this. Moving people between groups, without changing anybody, can change the result.',
  f:'Put all the whites in one bag and all the blacks in the other. You’re back to 50%. The gain comes from not wasting whites.'},
 
@@ -50,7 +50,7 @@ add(
   S&&S(side(gp('Champion twice',dr(a[1],['champ','club','champ'])),gp('Club player twice',dr(b[1],['club','champ','club']))),a[0]&&b[0]?'Both work.':a[0]?'Champion twice works.':b[0]?'Club player twice works.':'Neither works.');return[a[0],b[0]]},
  odds:o=>{const f=(a,b)=>b*(1-(1-a)**2),p=+o.p;return[f(p,.8),f(.8,p)]},
  w:'Meeting the hardest opponent twice sounds like asking for trouble.',
- s:'Two in a row out of three means you must win the middle game. Lose that and it’s over. So put the easy opponent in the middle. You then have two tries at beating the champion, and you only need one.',
+ s:'Two in a row out of three means you must win the middle game. Lose that and it’s over. So put the easy opponent in the middle. You then have two tries at beating the champion, and you only need one. That works out at 51%, against 38% the other way round.',
  l:'Find the step that everything depends on, and make that one safe. Give yourself several tries at the hard part.',
  f:'Make the champion nearly unbeatable, at 20%. Facing them twice is still better.'},
 
@@ -74,8 +74,8 @@ add(
  o:[['p','You’d get the hard one right',[['.5','half the time'],['.6','60% of the time'],['.7','70% of the time']],'.5']],
  go(o,S){const e=B(.8),h=B(+o.p),a=e?100+(h?200:0):0,b=h?200+(e?100:0):0;S&&S(side(gp('Easy first',big(a,e?h?'both right':'then stopped':'out at once')),gp('Hard first',big(b,h?e?'both right':'then stopped':'out at once'))),a===b?'No difference this time.':a>b?'Easy first did better.':'Hard first did better.');return[a,b]},odds:o=>[.8*(100+200*o.p),+o.p*280],
  w:'On its own, the hard question is worth more: half of 200 beats 80% of 100. So it seems right to go for it first.',
- s:'The first question is also your ticket to the second. Start with the hard one and half the time you never see the easy one. Start with the easy one and you nearly always get your shot at the big prize.',
- l:'Any chain of steps where one failure stops everything. What counts is the reward, and also how likely the step is to end the game.',
+ s:'The first question is also your ticket to the second. Start with the hard one and half the time you never see the easy one. Start with the easy one and you nearly always get your shot at the big prize. Over 100 quizzes, easy first earns 16,000 coins and hard first 14,000.',
+ l:'It’s the same in any chain of steps where one failure stops everything, such as job interviews. What counts is the reward, and also how likely the step is to end the game.',
  f:'Raise your chance on the hard one to 70%. Now it should go first, just.'},
 
 {id:'surname',t:'Will your surname survive?',q:'In an old village, surnames pass from father to son. Each man has one son on average: some have none, some have several. How likely is a man’s surname to have died out after ten generations?',g:['%'],act:'Follow a family',unit:'families',n:['Died out'],k:['ruin','average'],

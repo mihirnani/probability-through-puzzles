@@ -1,6 +1,6 @@
 # Probability Through Puzzles
 
-120 puzzles about chance, in plain English. Guess first, play it, test it, then see why.
+117 puzzles about chance, in plain English. Guess first, play it, test it, then see why.
 
 **Play it:** https://mihirnani.github.io/probability-through-puzzles/
 
@@ -21,7 +21,7 @@ No internet connection is needed. Everything the build uses is in this folder.
 |---|---|
 | The introduction and explainers | `content.mjs`, and longer passages in `plain2.mjs` |
 | The short ideas at the top of each explainer | `ideas.mjs` |
-| Puzzles | `game/p1.js` to `game/p9.js`, `p10.js` and `p11.js` |
+| Puzzles | `game/p1.js` to `game/p9.js`, `p10.js`, `p11.js` and `p12.js` (the ones taken off are kept in `removed-puzzles.js`) |
 | Where each later puzzle sits in the list | `order.js` |
 | The small print under some puzzles | `notes.mjs` |
 | The thirty "Same idea, new disguise" questions | `again.js` |

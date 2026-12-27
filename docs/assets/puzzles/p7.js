@@ -15,7 +15,7 @@ add(
  o:[['n','Tickets bought',[['100','100'],['500','500'],['1400','1,400']],'500']],
  go(o,S){const h=hits(+o.n,.001),v=h*1500-o.n;S&&S(big((v>0?'+':'−')+num(Math.abs(v)),h?`${plural(h,'winning ticket')}`:'no winning ticket'),v>0?'You’re ahead!':'You’re behind.');return[+(v>0)]},odds:o=>[1-.999**o.n],
  w:'The average ticket is worth 1.50 and costs 1. If the average player profits, surely you probably will.',
- s:'The average is propped up by a few huge winners. Put a billionaire in a café and the average customer is rich, while everyone’s wallet stays the same.',
+ s:'The average is propped up by a few huge winners. Put a billionaire in a café and the average customer is rich, while everyone’s wallet stays the same. The winning number comes up once in 1,000 tickets, and you hold 500. About six times in ten you never see it.',
  l:'Real lotteries are worse: the average ticket loses money, and big jackpots attract more players to share them with.',
  f:'“Average” and “typical” are different people. When prizes are rare and huge, ask what happens to the typical player.'},
 
@@ -24,7 +24,7 @@ add(
  w:'“I paid for 30 years and never claimed, what a waste.” Judged by the average, insurance always loses. Insurers have to make a living.',
  s:'You’re swapping a small, certain annoyance for a rare catastrophe. 100 neighbours each put in a little, and about 6 of them are saved from ruin.',
  l:'Rule of thumb: insure what you couldn’t bear to lose, and carry the rest yourself.',
- f:'What if a total loss were only a cracked phone? That’s the next puzzle.'},
+ f:'What if a total loss were only a cracked phone? Then carry the risk yourself.'},
 
 {id:'extended-warranty',t:'The extended warranty',q:'A washing machine costs 400. A warranty costs 60. The chance it fails during the cover is 8%. On average, what’s cheaper?',g:['c',['Buying the warranty','Skipping it','The same'],1],act:'Buy a machine',unit:'machines',n:['With','Without'],k:['average'],mean:[0,120],
  o:[['f','Chance it fails',[['0.08','8%'],['0.15','15%'],['0.25','25%']],'0.08']],
@@ -38,7 +38,7 @@ add(
  o:[['n','Rounds',[['10','10'],['100','100'],['300','300']],'100']],
  go(o,S){let m=0,w=0;const h=[0];for(let i=0;i<o.n&&!w;i++){let l=0;while(l<7&&U()>=18/37)l++;if(l===7){m-=127;w=1}else m++;if(S)h.push(m)}S&&S(walk([h],0,'Money won, round by round'),w?`Seven losses in a row. All 127 staked are gone, leaving you at ${m}.`:`${o.n} rounds won: +${m}.`);return[w]},odds:o=>[1-(1-(19/37)**7)**o.n],
  w:'It wins almost every time. After 50 small wins it feels like a machine that prints money.',
- s:'It doesn’t remove the losses. It sweeps them into a pile and saves them for one terrible evening.',
+ s:'It doesn’t remove the losses. It sweeps them into a pile and saves them for one terrible evening. Seven losses in a row hits about 1 round in 100. Play 100 rounds and you’ll meet it about 6 times in 10.',
  l:'Strategies that make steady little gains with rare disasters look brilliant right up to the day they don’t. Ask what the worst day looks like.',
  f:'Watch the graph: a patient staircase up, then a cliff.'},
 
@@ -61,7 +61,7 @@ add(
  go(o,S){const f=+o.f;let l=0;const h=[0];for(let i=0;i<100;i++){l+=Math.log(U()<.6?1+f:1-f);if(S)h.push(l)}S&&S(walk([h],0,'Your money. Dashed line: where you started. Each step down is as big as it feels.'),`100 became ${Math.exp(l)*100<1?'less than 1':num(Math.round(Math.exp(l)*100))}.`);return[+(l>0)]},
  odds:o=>[binSum(100,.6,k=>k*Math.log(1+ +o.f)+(100-k)*Math.log(1-o.f)>0)],
  w:'The coin is on your side, so betting big should mean winning big.',
- s:'Win one and lose one at half your money: 100 becomes 150, then 75. You need far more wins than losses just to stand still.',
+ s:'Win one and lose one at half your money: 100 becomes 150, then 75. You need far more wins than losses just to stand still. It takes 64 wins in 100 just to finish ahead, and you should expect only 60.',
  l:'A good idea with too much money on it is a bad idea. The size of a bet matters as much as the odds.',
  f:'Stake 10 or 20% instead. Same coin, and now most people end up ahead.'},
 
@@ -70,7 +70,7 @@ add(
  go(o,S){let l=0;const h=[0];for(let i=0;i<o.n;i++){l+=Math.log(R(2)?1.5:.6);if(S)h.push(l)}S&&S(walk([h],0,'Your money. Dashed line: where you started.'),`100 became ${Math.exp(l)*100<1?'less than 1':num(Math.round(Math.exp(l)*100))}.`);return[+(l>1e-9)]},
  odds:o=>[binSum(+o.n,.5,k=>k*Math.log(1.5)+(o.n-k)*Math.log(.6)>1e-9)],
  w:'Plus 50 beats minus 40. A game with a positive average sounds like one to play forever.',
- s:'One win and one loss: 100 → 150 → 90. You’re down 10%. Ups and downs multiply here, and multiplying punishes swings.',
+ s:'One win and one loss: 100 → 150 → 90. You’re down 10%. Ups and downs multiply here, and multiplying punishes swings. You need 56 wins in 100 to finish ahead. A fair coin gives you that about 14 times in 100.',
  l:'A fund that falls 50% needs a gain of 100% to recover, not 50%.',
  f:'Set it to 1 round and it’s a fine bet. The longer you stay, the worse it gets for the typical player, while a few astonishing winners hold up the average.'},
 
@@ -89,7 +89,7 @@ add(
  o:[['n','Bidders',[['1','1'],['2','2'],['5','5'],['20','20']],'5']],
  go(o,S){const b=rep(+o.n,()=>60+U()*80),m=Math.max(...b);S&&S(row(b.map(x=>chip(Math.round(x),x===m?'hit':''))),`The winner pays ${Math.round(m)} for 100 coins.`);return[+(m>100)]},odds:o=>[1-.5**o.n],
  w:'The guesses are right on average, so the price should be about right.',
- s:'The auction doesn’t pick an average guess. It picks the most optimistic person in the room.',
+ s:'The auction doesn’t pick an average guess. It picks the most optimistic person in the room. That person overpays unless all five guesses are too low, and that happens only 1 time in 32.',
  l:'It’s called the winner’s curse: oil rights, bidding wars for houses, star players. If you win easily, wonder what the others saw.',
  f:'With 20 bidders the winner almost always overpays. The cure is to bid well below your own estimate.'},
 

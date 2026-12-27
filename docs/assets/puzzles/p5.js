@@ -20,7 +20,7 @@ add(
  o:[['h','You hear',[['e','“it’s even”'],['3','“it’s more than 3”'],['4','“it’s more than 4”']],'e']],
  go(o,S){const ok=d=>o.h==='e'?d%2===0:d>+o.h;let d;do d=die();while(!ok(d));S&&S(gp('Still possible',rep(6,i=>di(i+1,'sm'+(ok(i+1)?'':' faint'))))+row(di(d,d===6?'hit':'')),d===6?'It was a six.':`It was a ${d}.`);return[+(d===6)]},odds:o=>[o.h==='4'?.5:1/3],
  w:'Some people stay at one in six, because the die didn’t change. The die didn’t, but what you know did.',
- s:'A clue is an eraser. Rub out 1, 3 and 5. Three faces are left, all as good as each other.',
+ s:'A clue works like an eraser. Rub out 1, 3 and 5. Three faces are left, all as good as each other.',
  l:'Every later puzzle in this group is this one in disguise: rub out what the clue rules out, then look at what’s left.',
  f:'“More than 4” rubs out four faces. Now it’s 50-50.'},
 
@@ -48,19 +48,13 @@ add(
  w:'One child is a girl, the other is a coin flip: 50%. That would be right if we’d pointed at a particular child. We didn’t.',
  s:'Line up 100 two-child families: about 25 girl-girl, 25 girl-boy, 25 boy-girl, 25 boy-boy. Send home the boy-boy families. Of the 75 left, only 25 have two girls.',
  l:'“At least one of our tests failed” and “the first test failed” sound alike and mean very different things.',
- f:'The next two puzzles change one or two words in this one. Guess before you peek.'},
+ f:'Change one word: the elder child is a girl. Now it’s 50%, because half of those families have a second girl.'},
 
-{id:'elder-girl',t:'Two children, the elder a girl',q:'We pick a random two-child family whose elder child is a girl. How likely is it that both are girls?',g:['%'],act:'Pick a family',unit:'families',n:['Both girls'],k:['question'],
- go(o,S){let a,b;do{a=R(2);b=R(2)}while(!a);S&&S(side(gp('Elder',ic('person',PNK,'xl')),gp('Younger',ic('person',b?PNK:'var(--azure)','xl'))),b?'Two girls.':'A girl, then a boy.');return[b]},odds:()=>[.5],
- w:'If you just learned that the last answer was 1 in 3, you may be tempted to repeat it.',
- s:'Same 100 families. “The elder is a girl” sends home 50 of them: boy-boy and boy-girl. Of the 50 left, half have a second girl.',
- l:'A clue about a particular person leaves everyone else untouched. A clue about “one of them” tangles the whole group together.',
- f:'Compare the two sorting rules. One sends home a quarter of families, the other a half.'},
 
 {id:'tuesday-girl',t:'A girl born on a Tuesday',q:'From all two-child families with at least one girl born on a Tuesday, we pick one at random. How likely are two girls?',g:['%'],act:'Pick a family',unit:'families',n:['Both girls'],k:['question','ways'],
  go(o,S){let a,b,c,d;do{a=R(2);b=R(7);c=R(2);d=R(7)}while(!(a&&b===1)&&!(c&&d===1));const D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];S&&S(side(gp('Elder',ic('person',a?PNK:'var(--azure)','xl',D[b])),gp('Younger',ic('person',c?PNK:'var(--azure)','xl',D[d]))),a&&c?'Two girls.':'One girl, one boy.');return[+(a&&c)]},odds:()=>[13/27],
  w:'What could Tuesday possibly have to do with it?',
- s:'It’s about who gets through the door. A family with two girls has two chances of a Tuesday girl, so more of them get in. The fussier the rule, the closer it comes to pointing at one particular child.',
+ s:'It’s about who gets through the door. A family with two girls has two chances of a Tuesday girl, so more of them get in. The fussier the rule, the closer it comes to pointing at one particular child. Of every 27 families let in, 13 have two girls: just under half.',
  l:'How a group was selected can matter more than what you know about it. That goes for surveys, reviews and success stories.',
  f:'What if the rule were “a girl born on 3 March”? Then it’s all but 50%.'},
 
@@ -76,32 +70,26 @@ monty({id:'monty-100',t:'Monty with 100 doors',q:'100 doors, one car. You pick o
  l:'Extreme versions are a great thinking tool. If a puzzle feels muddy, make the numbers huge and look again.',
  f:'Slide back down to 10, 5, 4, 3 doors. The logic never changes, it just gets quieter.'},'100','knows'),
 
-monty({id:'monty-forgets',t:'The forgetful host',q:'The same three doors, but the host has forgotten where the car is. He opens another door at random and it happens to be a goat. Now how likely is switching to win?',k:['clue','filter'],
+monty({id:'monty-forgets',t:'The forgetful host',q:'Three doors, one car, two goats. You pick a door. The host has forgotten where the car is. He opens another door at random, and it happens to be a goat. How likely is switching to win?',k:['clue','filter'],
  w:'You saw exactly the same thing: your door, a goat, one door left. How can the answer be different?',
- s:'The host who knew was forced to help you. This one was just lucky. And he’s more likely to be lucky when you’re already sitting on the car, which cancels out the advantage of switching.',
+ s:'The host who knew was forced to help you. This one was just lucky. And he’s more likely to be lucky when you’re already sitting on the car, which cancels out the advantage of switching. Play 300 games. In 100 he spoils it by showing the car. In the other 200, you’re already on the car in 100.',
  l:'“He didn’t object” means a lot from someone who’d have noticed, and nothing from someone who wasn’t listening.',
  f:'Switch the host’s memory back on and off, and watch the lines jump.'},'3','forgets'),
 
-{id:'three-prisoners',t:'The three prisoners',q:'One of three prisoners, picked at random, will go free. You’re one of them. You ask the guard to name one of the other two who’ll stay, and he says “B will stay”. What’s your chance of going free now?',g:['%'],act:'Ask the guard',unit:'rounds',n:['You','Unnamed'],k:['clue'],
- go(o,S){const f=R(3),s=f===0?1+R(2):3-f;S&&S(row(['You','B','C'].map((t,i)=>ic('person',i===f?GLD:'var(--faint)','xl'+(i===f?' hit':''),t))),`The guard names ${'?BC'[s]}. ${f===0?'You go free.':'The one he didn’t name goes free.'}`);return[+(f===0),+(f!==0)]},odds:()=>[1/3,2/3],
- w:'Two of you are left, so your chance seems to have risen from a third to a half.',
- s:'Before you asked, you already knew that at least one of the others would stay. The guard could always name somebody. He told you nothing about yourself, but plenty about the one he didn’t name.',
- l:'It’s Monty Hall in a different costume. You’re your first door, the guard is the host, and the unnamed prisoner is the door left shut.',
- f:'Would you swap places with the unnamed prisoner? You should. He goes free twice as often.'},
 
 {id:'which-bag',t:'Which bag did this come from?',q:'One bag is 70% red balls, the other 30% red. You choose a bag blindly and draw three balls, putting each back. All three are red. How likely is it that you’re holding the mostly red bag?',g:['%'],act:'Draw from a bag',unit:'bags',n:['Mostly red bag'],k:['clue','ways'],
  o:[['n','Reds in a row you see',[['1','1'],['2','2'],['3','3'],['5','5']],'3']],
  go(o,S){let b;do b=R(2);while(!rep(+o.n,()=>B(b?.7:.3)).every(x=>x));S&&S(row(rep(+o.n,()=>ball(RED,'lg')))+row(rep(10,i=>ball(i<(b?7:3)?RED:'var(--white)','sm'))),`It was the mostly ${b?'red':'white'} bag.`);return[b]},odds:o=>[.7**o.n/(.7**o.n+.3**o.n)],
  w:'Most people say around 75 or 80%. We tend to move our beliefs in the right direction, but not far enough.',
- s:'Each red is over twice as easy to get from the red bag. Three in a row multiplies that: it would happen 34 times in 100 with the red bag, and under 3 times in 100 with the other.',
+ s:'Each red is over twice as easy to get from the red bag. Three in a row multiplies that: it would happen 34 times in 100 with the red bag, and under 3 times in 100 with the other. So of 37 times you’d see three reds, about 34 come from the mostly red bag.',
  l:'Small clues that agree add up fast, as long as they’re really separate clues. Three friends who read the same article are one clue.',
  f:'Even a single red takes you from 50% to 70%.'},
 
 {id:'meet-a-child',t:'You meet one of the two children',q:'Your new neighbour has two children. You run into one of them at random, and she’s a girl. How likely are both to be girls?',g:['%'],act:'Meet a child',unit:'meetings',n:['Both girls'],k:['question','filter'],
  go(o,S){let c,i;do{c=[R(2),R(2)];i=R(2)}while(!c[i]);S&&S(side(gp('You met',ic('person',PNK,'xl')),gp('The other',ic('person',c[1-i]?PNK:'var(--azure)','xl'))),c[1-i]?'Two girls.':'The other is a boy.');return[c[1-i]]},odds:()=>[.5],
  w:'You now know that the family has at least one girl. Isn’t that the 1-in-3 puzzle again?',
- s:'Two-girl families show you a girl every time. Mixed families do it only half the time. That doubles the weight of the two-girl families, and brings it back to even.',
- l:'The very same fact, “there’s at least one girl”, gives 33% or 50% depending on how you came to know it. That’s this whole chapter in a sentence.',
+ s:'Two-girl families show you a girl every time. Mixed families do it only half the time. That doubles the weight of the two-girl families, and brings it back to even. Of 100 families, 25 have two girls and always show you one. 50 are mixed, and 25 of them show you the girl. That’s 25 against 25.',
+ l:'The very same fact, “there’s at least one girl”, gives 33% or 50% depending on how you came to know it. Always ask how the news reached you.',
  f:'Think of a third way to learn it, and ask who would have been filtered out.'},
 
 {id:'rude-dates',t:'Why are good-looking dates so rude?',q:'In a town, looks and kindness are completely unrelated. You only date people whose looks and kindness add up to enough. Among the people you date, the good-looking ones will be…',g:['c',['less kind','equally kind','kinder'],0],act:'Survey the town',unit:'dates',n:['Good-looking','Plain'],k:['filter'],
@@ -115,11 +103,4 @@ monty({id:'monty-forgets',t:'The forgetful host',q:'The same three doors, but th
  l:'“Books that become films are better than the films.” Only great books and decent films reach you. It’s known as Berkson’s paradox, and it haunts studies done only on hospital patients.',
  f:'Date anyone at all and the pattern disappears.'},
 
-{id:'lost-card',t:'A card is lost, unseen',q:'A card falls out of the pack and is lost. Nobody saw which. Does that change the chance that the top card is an ace?',g:['c',['Yes, it falls','Yes, it rises','No'],2],act:'Lose cards, draw one',unit:'draws',n:['With cards lost','Full pack'],k:['order','clue'],top:.25,
- o:[['l','Cards lost, unseen',[['1','1'],['26','26'],['51','51']],'1']],
- go(o,S){const d=mix(rep(52,i=>i)),t=d[+o.l],b=R(52);S&&S(side(gp(`After losing ${o.l}`,ca((t>>2)+1,t&3,t<4?'hit':'')),gp('From a full pack',ca((b>>2)+1,b&3,b<4?'hit':''))),t<4||b<4?'An ace!':'No ace.');return[+(t<4),+(b<4)]},odds:()=>[1/13,1/13],
- w:'If an ace went missing there’d be fewer left. That’s true, but it’s only one side of the story.',
- s:'A lost card nobody saw is no different from a card at the bottom of the pack. You never look at that one either.',
- l:'A missing piece of information changes nothing until you see it. Ignorance has no weight.',
- f:'Lose 51 cards. The one that’s left is still an ace 1 time in 13.'}
 );

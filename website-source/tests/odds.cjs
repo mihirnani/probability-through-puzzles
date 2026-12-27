@@ -1,9 +1,9 @@
 const fs=require('fs'),vm=require('vm');const ctx=vm.createContext({console,Math,performance});
-vm.runInContext(['lib',...[1,2,3,4,5,6,7,8,9].map(i=>'p'+i)].map(f=>fs.readFileSync(__dirname+'/../game/'+f+'.js','utf8')).join('\n')+fs.readFileSync(__dirname+'/../p10.js','utf8')+fs.readFileSync(__dirname+'/../p11.js','utf8')+fs.readFileSync(__dirname+'/../order.js','utf8')+'\nthis.ALL=ALL;this.CH=CH',ctx);
+vm.runInContext(['lib',...[1,2,3,4,5,6,7,8,9].map(i=>'p'+i)].map(f=>fs.readFileSync(__dirname+'/../game/'+f+'.js','utf8')).join('\n')+fs.readFileSync(__dirname+'/../p10.js','utf8')+fs.readFileSync(__dirname+'/../p11.js','utf8')+fs.readFileSync(__dirname+'/../p12.js','utf8')+fs.readFileSync(__dirname+'/../order.js','utf8')+'\nthis.ALL=ALL;this.CH=CH',ctx);
 const{ALL,CH}=ctx;console.log(ALL.length,CH.map(c=>c.from).join());
 const ids=new Set;let bad=0,cfg=0;const out=[];
 for(const p of ALL){if(ids.has(p.id))console.log('DUP',p.id);ids.add(p.id);
- for(const f of['t','q','g','n','k','s','l','f','m','unit'])if(!p[f])console.log('missing',f,p.id);
+ for(const f of['t','q','g','n','k','s','l','f','unit'])if(!p[f])console.log('missing',f,p.id);
  let combos=[{}];for(const[k,,v,d]of p.o||[])combos=combos.flatMap(c=>v.map(([x])=>({...c,[k]:x})));
  for(const o of combos){cfg++;const t0=Date.now(),l={voids:0};let n=0,s=[],q=[];const lim=process.argv[2]?+process.argv[2]:400;
   while((Date.now()-t0<lim&&n<2e6)||n<300){for(let i=0;i<50;i++){const r=p.go(o,null,l);n++;if(p.bars){s[r[0]]=(s[r[0]]||0)+1}else r.forEach((v,i)=>{s[i]=(s[i]||0)+v;q[i]=(q[i]||0)+v*v})}}

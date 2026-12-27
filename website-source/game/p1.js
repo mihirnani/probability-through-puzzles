@@ -1,17 +1,6 @@
 theme('One event','A single thing happens, or it doesn’t. This is where every other puzzle starts.');
 add(
-{id:'coin-toss',t:'A coin toss',q:'You toss an ordinary coin once. How likely is heads?',g:['%'],act:'Toss',unit:'tosses',n:['Heads'],k:['mean','dilute'],
- go(o,S){const h=R(2);S&&S(row(co(h?'H':'T')),h?'Heads.':'Tails.');return[h]},odds:()=>[.5],
- s:'Two sides, and nothing about the coin prefers either. So we split our belief evenly between them.',
- l:'“Fifty-fifty” is only right when neither side has an edge. Most yes-or-no questions in life aren’t like that.',
- f:'Toss it ten times by hand. You’ll often get six or seven of one side. That isn’t a broken coin, it’s what fair looks like up close.'},
 
-{id:'rolling-six',t:'Rolling a six',q:'You roll one die. How likely is a six?',g:['%'],act:'Roll',unit:'rolls',n:['Six'],k:['ways','dilute'],
- go(o,S){const d=die();S&&S(row(di(d,d===6?'hit':'')),d===6?'A six!':`A ${d}.`);return[+(d===6)]},odds:()=>[1/6],
- w:'Sixes feel rarer than other numbers because in board games they’re the ones we wait for. Nobody remembers waiting for a three.',
- s:'Six faces, all alike. The die doesn’t know which one you want.',
- l:'Anything split into equal shares works this way: one guest in six gets the coin in the cake.',
- f:'Before each roll, say “four” instead of “six” in your head. Nothing changes except which number you notice.'},
 
 {id:'chance-of-rain',t:'What “70% chance of rain” means',q:'The forecast says 70% chance of rain. The day stays dry. Was the forecast wrong?',g:['c',['Yes, it was wrong','No, you can’t tell from one day'],1],act:'Live one day',unit:'days',n:['Rain'],k:['mean','dilute'],
  o:[['p','The forecast says',[['0.3','30% chance'],['0.7','70% chance'],['0.9','90% chance']],'0.7']],
@@ -29,17 +18,10 @@ add(
   const c=await u.ask(['Loaded','Fair']);u.end(0,+(c===(L?0:1)),`It was the ${L?'loaded':'fair'} coin. ${c===(L?0:1)?'You got it!':'It fooled you.'}`)},
  odds:o=>{const n=+o.n,p=+o.p,t=k=>k>=n*(.5+p)/2-1e-9;return[(binSum(n,p,t)+binSum(n,.5,k=>!t(k)))/2]},
  w:'Twenty flips feels like plenty of evidence. We expect a small sample to look like a tidy miniature of the truth.',
- s:'The loaded coin averages 12 heads in 20, the fair one 10. But luck alone easily moves the count by two or three. You’re trying to hear a whisper in a noisy room.',
+ s:'The loaded coin averages 12 heads in 20, the fair one 10. But luck alone easily moves the count by two or three. You’re trying to hear a whisper in a noisy room. So you guess “loaded” from 11 heads up. The fair coin gets that far about 4 times in 10, and the loaded one falls short about 1 time in 4. Between them, that’s one wrong answer in three.',
  l:'“I tried it for a week and it worked.” Small tests of small effects mostly measure luck.',
  f:'Raise it to 200 flips. The coin is no more loaded than before, but now you can hear it.'},
 
-{id:'uneven-spinner',t:'A spinner with uneven slices',q:'A spinner has three slices: gold covers half, red covers 30%, blue covers the rest. How likely is blue?',g:['%'],gi:2,act:'Spin',unit:'spins',n:['Gold','Red','Blue'],k:['ways'],
- go(o,S){const a=U(),i=a<.5?0:a<.8?1:2;S&&S(`<svg class="wheel" viewBox="-54 -60 108 114"><circle r="52" fill="#f7f2e6"/><path d="M0 0V-48A48 48 0 0 1 0 48Z" fill="${GLD}"/><path d="M0 0V48A48 48 0 0 1 -45.65 -14.83Z" fill="${RED}"/><path d="M0 0L-45.65 -14.83A48 48 0 0 1 0 -48Z" fill="${BLU}"/><path d="M0 -42L5 6H-5Z" fill="${INK}" transform="rotate(${a*360})"/><circle r="7" fill="${INK}"/></svg>`,['Gold.','Red.','Blue.'][i]);return[+(i===0),+(i===1),+(i===2)]},
- odds:()=>[.5,.3,.2],
- w:'Three possible results can whisper “one in three each”. But we’re counting names, not size.',
- s:'Cut the wheel into 10 equal wedges. Gold owns five, red three, blue two. Now each wedge really is equally likely.',
- l:'“Either I get the job or I don’t” has two results too. That doesn’t make it 50%.',
- f:'Watch the three lines in the simulator. Each one settles at the size of its slice.'},
 
 {id:'red-heart-ace',t:'Red card, heart or ace?',q:'You draw one card from a full pack. How likely is it to be a heart?',g:['%'],gi:1,act:'Draw a card',unit:'draws',n:['Red','Heart','Ace'],k:['ways'],
  go(o,S){const r=1+R(13),s=R(4);S&&S(row(ca(r,s)),[s===1||s===2?'Red':'Black',s===1&&'a heart',r===1&&'an ace'].filter(Boolean).join(', ')+'.');return[+(s===1||s===2),+(s===1),+(r===1)]},
@@ -55,11 +37,6 @@ add(
  l:'In a 1994 experiment by Denes-Raj and Epstein, many people chose 9 red in 100 over 1 in 10, even though they could see the odds. “Kills 1,300 in 10,000” can also sound worse than “kills 14 in 100”, though it’s lower.',
  f:'What would make the bags equal? Two more red balls in the big one.'},
 
-{id:'not-a-six',t:'Not rolling a six',q:'You lose only if a die shows six. How likely are you to survive one roll?',g:['%'],act:'Roll',unit:'rolls',n:['Safe'],k:['never'],
- go(o,S){const d=die();S&&S(row(di(d,d===6?'hit':'')),d===6?'Six. Out!':`${d}. Safe.`);return[+(d<6)]},odds:()=>[5/6],
- s:'Something either happens or it doesn’t, so the two chances always fill the whole cake. Know one slice and you know the other.',
- l:'A “1 in 6 risk” and an “83% success rate” are the same fact in different clothes. Notice which one you’re being shown.',
- f:'Turning a question around looks trivial here. A few puzzles from now it becomes your best trick.'},
 
 {id:'random-you',t:'Can you pick at random?',q:'You tap left or right as randomly as you can, while a simple machine tries to guess each tap. How often would it be right against someone truly random?',g:['%'],unit:'taps',n:['Machine right'],k:['clump','memory'],
  o:[['s','The tapper switches sides',[['0.5','half the time (random)'],['0.6','60% of the time'],['0.7','70% of the time']],'0.5']],

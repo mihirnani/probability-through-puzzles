@@ -17,12 +17,6 @@ add(
  l:'Board games lean on this. In Catan the 6 and 8 hexes pay best, because 7 is reserved for the robber.',
  f:'Which totals tie with each other? 6 and 8, 5 and 9, and so on: the hill is the same on both sides.'},
 
-{id:'galileo-dice',t:'Three dice: 9 or 10?',q:'With three dice, 9 can be made from six different combinations, and so can 10. Which total comes up more?',g:['c',['Nine','Ten','The same'],1],act:'Roll three',unit:'rolls',n:['Nine','Ten'],k:['ways'],top:.25,
- go(o,S){const d=[die(),die(),die()],t=sum(d);S&&S(row(d.map(x=>di(x,t===9||t===10?'hit':''))),`Total ${t}.`);return[+(t===9),+(t===10)]},odds:()=>[25/216,27/216],
- w:'Six recipes each, so they ought to tie. Gamblers noticed they didn’t quite, and Galileo was asked to explain.',
- s:'Paint the dice red, green and blue. The recipe 3-3-3 happens in just one way. The recipe 2-3-4 happens in six, depending on which die shows what. Nine is stuck with 3-3-3.',
- l:'Counting descriptions instead of actual ways is one of the most common slips in probability.',
- f:'The gap is about 1 roll in 100. Watch how many rolls the simulator needs before the lines clearly separate.'},
 
 {id:'lottery-123456',t:'Lottery ticket 1-2-3-4-5-6',q:'Is 1-2-3-4-5-6 a worse lottery ticket than six scattered numbers? This mini lottery draws 3 balls from 10.',g:['c',['Less likely to win','Just as likely','More likely'],1],act:'Draw 3 balls',unit:'draws',n:['1-2-3','4-7-9'],k:['ways'],top:.05,
  go(o,S){const b=mix(rep(10,i=>i+1)).slice(0,3).sort((x,y)=>x-y),j=b.join('-');S&&S(row(b.map(x=>ball(GLD,'lg',x))),j==='1-2-3'||j==='4-7-9'?`${j} wins!`:`${j}. Neither ticket wins.`);return[+(j==='1-2-3'),+(j==='4-7-9')]},odds:()=>[1/120,1/120],
@@ -37,7 +31,7 @@ add(
  async play(u,o){u.show(cal([]));u.say(`${o.n} people walk in. Will any two share a birthday?`);const b=await u.ask(['Yes, a match','No match']),d=rep(+o.n,()=>R(365)),h=new Set(d).size<d.length,m=d.filter((x,i)=>d.indexOf(x)<i).map(x=>{const[a,c]=day(x);return c+' '+MON[a]});
   u.show(cal(d));u.end(b,+(h===!b),(h?`Match on ${[...new Set(m)].slice(0,2).join(' and ')}. `:'No match. ')+(h===!b?'You called it!':'You lost the bet.'))},
  w:'You picture someone matching you. With 22 others and 365 days, that is indeed unlikely.',
- s:'But the bet is about any two people. Every new arrival can match everybody already there. 23 people make 253 pairs, and each pair is a small chance.',
+ s:'But the bet is about any two people. Every new arrival can match everybody already there. 23 people make 253 pairs, and each pair is a small chance. Each pair has only 1 chance in 365. But with 253 of them, just under half of all rooms get through without a match.',
  l:'It’s why two people at a party share a birthday more often than anyone expects, and why computer security has to plan for “collisions”.',
  f:'Set it to 40 people and bet yes. You’ll win about nine times in ten.'},
 
@@ -45,9 +39,9 @@ add(
  o:[['n','Other people',[['23','23'],['100','100'],['253','253'],['365','365']],'100']],
  go(o,S){const me=R(365);let h=0;const d=[];for(let i=0;i<o.n;i++){const x=R(365);if(x===me)h++;if(S)d.push(x)}S&&S(cal(d,me),h?`${h===1?'One person shares':h+' people share'} your birthday.`:'Nobody. Your day is the blue ring.');return[+(h>0)]},odds:o=>[1-(364/365)**o.n],
  w:'If 23 people are enough for a match, then 100 should make mine a certainty.',
- s:'Last time everybody was looking for everybody. Now only you are looking. 100 people, 100 chances, no pairs piling up.',
+ s:'In the famous birthday puzzle, everybody is looking for everybody. Here only you are looking. 100 people, 100 chances, no pairs piling up. 100 chances of 1 in 365 come to about 27%. It’s really 24%, because sometimes two people in the room share your day and it counts only once.',
  l:'“What are the odds that this would happen to me?” and “…that it would happen to somebody?” are different questions with very different answers.',
- f:'You need 253 others to reach 50%. Remember that number? It’s how many pairs there are among 23 people.'},
+ f:'You need 253 others to reach 50%. In the famous birthday puzzle, 23 people are enough, because they make exactly 253 pairs.'},
 
 {id:'shuffled-before',t:'Has this shuffle ever happened before?',q:'You give a pack of 52 cards a really good shuffle. Has that exact order probably ever existed before?',g:['c',['Yes, surely by now','Almost certainly never','About 50-50'],1],act:'Shuffle 12 times',unit:'sessions',n:['An order repeats'],k:['ways','pairs'],
  o:[['f','Cards in the mini pack',[['6','3 cards (6 orders)'],['24','4 cards (24 orders)'],['120','5 cards (120 orders)'],['720','6 cards (720 orders)']],'120']],
@@ -69,7 +63,7 @@ add(
  go(o,S){const h=mix(rep(+o.n,i=>i)),m=h.filter((x,i)=>x===i).length;S&&S(+o.n>10?dots(+o.n,i=>h[i]===i?'gold':'ok'):row(h.map((x,i)=>ic('hat',`hsl(${x*360/o.n} 34% 66%)`,'lg'+(x===i?' hit':''),`${i+1} got ${x+1}`))),m?`${m===1?'One guest has':m+' guests have'} the right hat.`:'Everybody has the wrong hat.');return[+(m===0)]},
  odds:o=>{let s=0,f=1;for(let k=0;k<=Math.min(+o.n,20);k++){if(k)f*=k;s+=(k%2?-1:1)/f}return[s]},
  w:'With more guests there are more chances for somebody to be lucky, so “nobody” should fade away.',
- s:'More guests means more chances, but each guest has more wrong hats to be handed. The two pull equally hard, and on average exactly one person gets their own hat, whether there are 5 guests or 5,000.',
+ s:'More guests means more chances, but each guest has more wrong hats to be handed. The two pull equally hard, and on average exactly one person gets their own hat, whether there are 5 guests or 5,000. Some evenings two or three people are lucky, so on other evenings nobody is: about 37 in 100.',
  l:'It’s the maths of Secret Santa. Draw names from a hat and nearly two times in three somebody draws themselves.',
  f:'Go from 5 guests to 100. The answer barely moves from 37%.'},
 
@@ -77,7 +71,7 @@ add(
  o:[['n','Seats',[['5','5'],['10','10'],['20','20']],'10']],
  go(o,S){const n=+o.n,p=mix(rep(n,i=>i)).slice(0,3),w=+(Math.max(...p)-Math.min(...p)===2);S&&S(row(rep(n,i=>ic('person',p.includes(i)?GLD:'#ffffff66',p.includes(i)&&w?'hit':''))),w?'All together!':'Split up.');return[w]},odds:o=>[(o.n-2)/C(+o.n,3)],
  w:'It’s only ten seats, so sitting together doesn’t seem much to ask.',
- s:'There are 8 places for a block of three, and 120 ways to scatter three people over ten seats. Being apart has almost all the room.',
+ s:'There are 8 places for a block of three, and 120 ways to scatter three people over ten seats. Being apart has almost all the room. 8 out of 120 is 1 in 15, about 7%.',
  l:'If an airline doesn’t seat your family together, it needn’t be a plot. Random seating splits nearly everyone.',
  f:'With 20 seats it falls below 2%.'},
 
@@ -85,14 +79,14 @@ add(
  o:[['h','Cards in each hand',[['1','1'],['2','2'],['5','5'],['13','13']],'13']],
  go(o,S){const h=+o.h,d=mix([1,1,...rep(2*h-2,()=>0)]),a=sum(d.slice(0,h)),s=+(a===1);S&&S(side([d.slice(0,h),d.slice(h)].map((x,i)=>gp(i?'Right':'Left',x.sort((p,q)=>q-p).map(c=>c?ca(1,0,'sm hit'):back('','sm'))))),s?'Split.':'Both in one hand.');return[s,1-s]},odds:o=>[o.h/(2*o.h-1),1-o.h/(2*o.h-1)],
  w:'Each trump goes left or right like a coin flip, so it looks like 50-50.',
- s:'Once the first trump lands in a hand, it takes up a place. That hand has 12 places left, the other has 13. The second trump leans gently the other way.',
+ s:'Once the first trump lands in a hand, it takes up a place. That hand has 12 places left, the other has 13. The second trump leans gently the other way. So 13 places out of 25 split the pair: 52%.',
  l:'Bridge players live on this small edge. It’s the same reason that taking a card out changes what’s left.',
  f:'Shrink the hands. With one card each, the trumps must be split.'},
 
 {id:'four-children',t:'Four children: two of each?',q:'A family has four children. What’s the most likely mix, if boys and girls are equally likely?',g:['c',['Two of each','Three of one, one of the other','All the same'],1],act:'Meet a family',unit:'families',n:['Two of each','Three and one','All the same'],k:['ways'],
  go(o,S){const c=rep(4,()=>R(2)),g=sum(c),i=g===2?0:g%2?1:2;S&&S(row(c.map(x=>ic('person',x?PNK:'#a3c3d6','xl'))),['Two of each.','Three and one.','All the same.'][i]);return[+(i===0),+(i===1),+(i===2)]},odds:()=>[6/16,8/16,2/16],
  w:'Two of each is the balanced one, so it feels like the natural favourite.',
- s:'“Three and one” is really two results in one name: three girls and a boy, or three boys and a girl. And the odd one out can be any of the four children.',
+ s:'“Three and one” is really two results in one name: three girls and a boy, or three boys and a girl. And the odd one out can be any of the four children. Of 16 equally likely families, 8 are three and one, 6 are two of each, and 2 are all the same.',
  l:'The most balanced result is often the single most likely, but still not likely.',
  f:'Three girls and a boy, taken alone, is only 25%. How you name the groups decides which one wins.'},
 
@@ -100,7 +94,7 @@ add(
  o:[['n','Group size',[['50','50'],['119','119'],['200','200'],['400','400']],'119']],
  go(o,S){if(!S)return[anyRepeat(+o.n,1e4)];const a=rep(+o.n,()=>String(R(1e4)).padStart(4,'0')),d=a.find((x,i)=>a.indexOf(x)<i);S(big(d||'—',d?'chosen twice':'no PIN chosen twice')+row(a.slice(0,18).map(x=>chip(x)),chip('…')),d?`Two of the ${o.n} people share ${d}.`:'All different.');return[+!!d]},odds:o=>[1-noMatch(+o.n,1e4)],
  w:'10,000 PINs, so half of that, 5,000 people, feels right.',
- s:'It’s the birthday puzzle with a longer year. Pairs grow much faster than people: 119 people make over 7,000 pairs.',
+ s:'Any two people can match, and pairs grow much faster than people: 119 people make over 7,000 pairs.',
  l:'Real people pick 1234 and birth years, so matches come sooner. Any system that hands out “unique” random codes needs far more codes than you’d guess.',
  f:'At 400 people a match is almost certain, though they use only 4% of the codes.'}
 );
