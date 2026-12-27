@@ -29,6 +29,7 @@ No internet connection is needed. Everything the build uses is in this folder.
 | Which ten puzzles make up the starting path | `TEN`, in `build.mjs` |
 | The contact address for mistakes, and the web address | `CONTACT` and `SITE`, near the top of `build.mjs` |
 | The About page | `build.mjs`, near the end |
+| Day and night mode | `mode.js` |
 | Interactive figures and the dots on the cover | `figs.js` |
 | Colours, type and spacing | `styles/site.css` (whole site), `styles/mini.css` and `styles/game.css` (puzzle pages) |
 | How a puzzle page works | `game/app.js` |

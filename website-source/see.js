@@ -186,6 +186,6 @@ globalThis.SEE={has:id=>Object.hasOwn(SCENES,id),mount(el,id){
   back.onclick=()=>show(k-1,false);over.onclick=()=>{A=SCENES[id]();extra.innerHTML='';show(0,false);next.focus({preventScroll:true})};
   cv.onclick=async e=>{if(!s.tap||k)return;const b=cv.getBoundingClientRect(),v=await s.tap(e.clientX-b.left,e.clientY-b.top);if(v!==null){A.D.pick=v;show(1,true)}};
   new ResizeObserver((_,ro)=>{if(!el.isConnected){ro.disconnect();return}const w=Math.floor(cv.clientWidth);if(w&&w!==W){W=w;s.size(w,A.height(w));s.tint();show(k,false)}}).observe(cv);
-  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(el.isConnected&&W){s.tint();show(k,false)}});document.fonts?.ready.then(()=>s.paint());
+  addEventListener('modechange',()=>{if(el.isConnected&&W){s.tint();show(k,false)}});document.fonts?.ready.then(()=>s.paint());
 }};
 }
