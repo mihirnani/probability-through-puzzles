@@ -1,0 +1,27 @@
+/* The short version of each idea, shown at the top of the explainer it belongs to: [explainer, title, text] */
+export const SHORT=[
+['introduction','What “70% likely” means','Picture 100 days that all start like this one. It rains on 70 of them. You get to live just one.'],
+['introduction','Ask for none, not some','“At least one” is a mess to count directly. Ask how it could *never* happen. That’s one simple chain, and whatever is left over is your answer.'],
+['more-ways','Count the ways, not the labels','Two possibilities are not automatically fifty-fifty. A lottery ticket wins or loses, but there are far more ways to lose.'],
+['chains-and-backups','Every “and” shrinks the crowd','Imagine a crowd. Each extra condition sends some people home, and nobody ever comes back.'],
+['chains-and-backups','Things that fail together','Multiplying chances only works when events have nothing to do with each other. Backups that share a plug aren’t two backups.'],
+['how-you-know','Ask how the clue reached you','The same fact can mean different things, depending on who told you and what else they could have said.'],
+['how-you-know','What you haven’t seen can’t matter','First straw or last, top card or bottom: until someone looks, every position is worth the same.'],
+['luck-does-not-repay','Coins have no memory','After five heads, tails is not “due”. The next toss is as fresh as the first.'],
+['luck-does-not-repay','Small samples shout','Few tries give wild percentages. When a number looks extreme, ask “out of how many?”'],
+['luck-does-not-repay','Extremes drift back','An extraordinary result is usually skill *and* luck. Next time the skill stays and the luck is dealt again.'],
+['does-it-look-random','Real randomness looks lumpy','People faking random tosses switch sides too often. Real ones come in streaks that look suspicious.'],
+['hats-and-e','With enough tries, something happens','For you, today, one in a million is never. For a big city it’s most days.'],
+['pairs','Coincidences have many chances','Add one person to a group and you add a link to everyone already there. A particular coincidence is rare. *Some* coincidence is almost certain.'],
+['what-probability-is','Change the question, change the answer','When two sensible people disagree about a chance, they’re often answering different questions.'],
+['who-gets-counted','Who got into the picture?','What you see has usually been filtered. Ask who was turned away at the door.'],
+['false-alarms','Rare things cause false alarms','Before asking how good the alarm is, ask how common the thing is.'],
+['what-averages-hide','The average can be a stranger','The average die roll is 3.5, which no die has ever shown. Ask about the typical round too.'],
+['how-much-to-stake','A good bet can lose','Judge a decision by what you knew when you made it, not by how it turned out.'],
+['how-much-to-stake','Stay in the game','Down 50% needs up 100% to recover. So ask two questions: are the odds good, and can I survive being unlucky?'],
+['the-long-gap','You land in the big gaps','Turn up at a random moment and you’re more likely to land in a long gap than a short one, because long gaps take up more of the day.'],
+['random-walks','Going second can be power','Some contests have no best choice, only a best *reply*. If someone kindly lets you choose first, wonder why.'],
+['better-in-every-group','Beware of mixed groups','Lump different groups together and the total can point the opposite way from every part.'],
+['at-random','“At random” needs a “how”','Two honest ways of choosing at random can give two different answers. Say how you’re choosing first.'],
+['evidence-in-court','A rare match is not a small doubt','“Few innocent people would match” is not the same as “he is probably guilty”. Ask how many people could have matched.']
+];

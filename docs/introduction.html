@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>A short introduction to chance</title><meta name="description" content="What does it mean to say something has a 30 per cent chance of happening?"><meta property="og:type" content="website"><meta property="og:site_name" content="Probability Through Puzzles"><meta property="og:title" content="A short introduction to chance"><meta property="og:description" content="What does it mean to say something has a 30 per cent chance of happening?"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/site.css"></head><body>
+<nav id="nav" aria-label="Main"><a class="mark" href="index.html">Probability<span> Through Puzzles</span></a><a href="puzzles.html">Puzzles</a><a href="introduction.html" aria-current="page">Intro<u>duction</u></a><a href="explainers/index.html">Explainers</a><a href="about.html">About</a></nav>
+<main class="read"><h1>A short introduction to chance</h1><p class="qn">What does it mean to say something has a 30 per cent chance of happening?</p>
+<section class="short" aria-label="In short"><div><h2>What “70% likely” means</h2><p>Picture 100 days that all start like this one. It rains on 70 of them. You get to live just one.</p></div><div><h2>Ask for none, not some</h2><p>“At least one” is a mess to count directly. Ask how it could <em>never</em> happen. That’s one simple chain, and whatever is left over is your answer.</p></div></section><p class="lead">A probability is a number between 0 and 1 that measures how likely something is: 0 for what cannot happen, 1 for what must, and the numbers in between for everything else. That sounds simple. Where the number comes from, and what it promises you, is the interesting part.</p>
+<h2>It began with an unfinished game</h2>
+<p>Two players, Ann and Ben, each put 32 gold coins into a pot. They play a series of rounds, each a fair contest that either is equally likely to win. The first to win three rounds takes all 64 coins. Ann has won two rounds and Ben one when the game is interrupted. How should they divide the pot?</p>
+<p>In 1494 Luca Pacioli proposed splitting it by rounds already won. That goes wrong quickly: stop a long game after one round and the leader would take everything, though he is nowhere near winning.</p>
+<p>In 1654 Blaise Pascal and Pierre de Fermat found the way out. Forget what has been won. Look at what could still happen. Ann needs one more win and Ben needs two, so two more rounds would settle it, and those rounds can go four ways: Ann–Ann, Ann–Ben, Ben–Ann, Ben–Ben. Ann takes the pot in the first three. She should get three-quarters of it.</p>
+<p>That move, from what has happened to the range of what might happen, is the founding idea of the subject.</p>
+<section class="fig" data-fig="points"><h3>Stop the game anywhere</h3><p class="soft" style="color:var(--soft)">Set what each player still needs, then let chance finish it.</p><div class="ctl"></div><div class="out"></div></section>
+<h2>What the number means</h2>
+<p>There are three everyday readings, and most people slide between them without noticing.</p>
+<p><strong>It counts equally likely cases.</strong> A fair die has six faces and a six is one of them, so the chance is one in six. This gives exact numbers without a single roll. It has nothing to say about a loaded die.</p>
+<p><strong>It is what happens in the long run.</strong> Roll the loaded die 10,000 times. If a six comes up 2,300 times, the chance is about 23&nbsp;per&nbsp;cent. This handles the loaded die easily. It struggles with things that happen only once, such as one particular court appeal.</p>
+<p><strong>It is how strongly you believe something,</strong> and how you would bet. This handles one-off events, but reasonable people can disagree.</p>
+<p>The good news is that all three obey the same rules, so you can get the arithmetic right even while the meaning is argued over.</p>
+<p class="try" style="font-family:var(--sans);font-size:16px">Try it: <a href="puzzles/loaded-coin.html">Is this coin loaded?</a>, <a href="puzzles/drawing-pin.html">The drawing pin</a></p>
+<h2>What “30 per cent” commits you to</h2>
+<p>Whichever reading you prefer, a probability is a claim you can check. One wet day does not prove a forecaster wrong when she said “30&nbsp;per&nbsp;cent”. But look at all the days she said it. It should have rained on about 3 in 10 of them.</p>
+<p>A forecaster who passes this test is called calibrated. An overconfident one says “90&nbsp;per&nbsp;cent” far too readily.</p>
+<section class="fig" data-fig="calib"><h3>Announced chances against what happened</h3><p class="soft" style="color:var(--soft)">Two simulated forecasters, 20,000 days each.</p><div class="ctl"></div><div class="out"></div></section>
+<p class="try" style="font-family:var(--sans);font-size:16px">Try it: <a href="puzzles/chance-of-rain.html">What “70% chance of rain” means</a></p>
+<h2>First, list what can happen</h2>
+<p>Before you can say how likely something is, you need a list of what could happen, and the items on it have to be equally likely if you plan to count them.</p>
+<p>Roll two dice. The totals run from 2 to 12, but they are not eleven equal chances. There is only one way to make 2 and there are six ways to make 7. Follow each die separately and you get 36 equally likely results.</p>
+<section class="fig" data-fig="dice"><h3>Two dice, 36 results</h3><p class="soft" style="color:var(--soft)">Choose a total and see which results make it.</p><div class="ctl"></div><div class="out"></div></section>
+<p class="try" style="font-family:var(--sans);font-size:16px">Try it: <a href="puzzles/why-seven.html">Two dice: why seven?</a>, <a href="puzzles/galileo-dice.html">Three dice: 9 or 10?</a></p>
+<h2>“Or” and “at least one”</h2>
+<p>What is the chance of at least one six on two dice? One in six plus one in six looks right, and isn’t. The double six is on both lists, so you have counted it twice.</p>
+<p>There is often an easier way in. “At least one” is the opposite of “none”, and “none” is usually a single simple question. Ask how it could <em>never</em> happen, and take that away from the whole.</p>
+<section class="fig" data-fig="overlap"><h3>Counting the double six twice</h3><div class="ctl"></div><div class="out"></div></section>
+<p class="try" style="font-family:var(--sans);font-size:16px">Try it: <a href="puzzles/at-least-one.html">At least one head in two</a>, <a href="puzzles/six-in-four.html">A six in four rolls</a></p>
+<h2>News changes the odds</h2>
+<p>A probability is always relative to what you know. Before two dice are thrown, the chance of a double is 1 in 6. If you are told that the total was 8, most of the ways the dice could have fallen are ruled out. Only five are left, and one of them is a double. The chance is now 1 in 5.</p>
+<p>Learning something shrinks the world. You cross out whatever no longer fits and count again among the rest.</p>
+<section class="fig" data-fig="shrink"><h3>News shrinks the world</h3><p class="soft" style="color:var(--soft)">First die, second die. Everything ruled out fades.</p><div class="ctl"></div><div class="out"></div></section>
+<p class="try" style="font-family:var(--sans);font-size:16px">Try it: <a href="puzzles/even-six.html">It’s even. Is it a six?</a>, <a href="puzzles/red-heart.html">It’s red. Is it a heart?</a></p>
+<h2>What luck does not do</h2>
+<p>A coin has no memory. After five heads in a row, the sixth toss is as open as the first. The long run evens out because early streaks get swamped by later tosses, and not because the coin makes up for them.</p>
+<p class="try" style="font-family:var(--sans);font-size:16px">Try it: <a href="puzzles/after-five-heads.html">After five heads</a>, <a href="puzzles/red-is-due.html">Is red due?</a></p>
+<p>That is enough to start. The puzzles will take you the rest of the way, and each one ends with a plain explanation of what just happened.</p>
+<div class="pn"><a class="go1" href="start.html">Start with ten puzzles</a><a class="go2" href="explainers/index.html">See the explainers</a></div></main><script src="assets/figures.js"></script>
+</body></html>

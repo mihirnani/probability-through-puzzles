@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Small hospital, big hospital | Probability Through Puzzles</title><meta name="description" content="One hospital has 15 births a day, another has 45. Which has more days when over 60% of the babies are boys?"><meta property="og:type" content="website"><meta property="og:site_name" content="Probability Through Puzzles"><meta property="og:title" content="Small hospital, big hospital"><meta property="og:description" content="One hospital has 15 births a day, another has 45. Which has more days when over 60% of the babies are boys?"><link rel="canonical" href="https://mihirnani.github.io/probability-through-puzzles/puzzles/two-hospitals.html"><meta property="og:url" content="https://mihirnani.github.io/probability-through-puzzles/puzzles/two-hospitals.html"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/puzzles.css"></head><body data-id="two-hospitals">
+<nav id="nav" aria-label="Main"><a class="mark" href="../index.html">Probability<span> Through Puzzles</span></a><a href="../puzzles.html" aria-current="page">Puzzles</a><a href="../introduction.html">Intro<u>duction</u></a><a href="../explainers/index.html">Explainers</a><a href="../about.html">About</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="goat">
+<ellipse cx="50" cy="126" rx="40" ry="5" fill="#0005"/>
+<path d="M30 92h11v34H30zM59 92h11v34H59z" fill="#d8cfc4"/><path d="M29 119h13v8H29zM58 119h13v8H58z" fill="#3b2a26"/>
+<path d="M22 82q0-26 28-26t28 26q1 24-28 24T22 82z" fill="#f7f1e8"/><path d="M62 58q16 6 16 24 1 22-24 24 18-14 8-48z" fill="#d8cfc4"/>
+<path d="M38 24Q34 6 16 6q12 6 14 24zM62 24Q66 6 84 6 72 12 70 30z" fill="#b98d57"/>
+<path d="M33 32Q16 26 9 38q12 10 26 4zM67 32q17-6 24 6-12 10-26 4z" fill="#e6dccf"/><path d="M29 34q-9-2-14 3 8 5 16 2zM71 34q9-2 14 3-8 5-16 2z" fill="#eaa4a0"/>
+<path d="M43 74q7 20 14 0z" fill="#d8cfc4"/>
+<path d="M32 32q0-15 18-15t18 15q0 12-5 28-3 16-13 16T37 60q-5-16-5-28z" fill="#fffaf2"/>
+<path d="M39 60q0-8 11-8t11 8q0 15-11 15T39 60z" fill="#f3c9bd"/>
+<ellipse cx="41" cy="38" rx="5" ry="4.5" fill="#f2c14b"/><ellipse cx="59" cy="38" rx="5" ry="4.5" fill="#f2c14b"/><path d="M37.500 37h7v2.400h-7zM55.500 37h7v2.400h-7z" fill="#22110f"/>
+<path d="M45 59l3 2M55 59l-3 2M50 63v4M44 68q6 4 12 0" stroke="#7a3d38" stroke-width="1.800" fill="none" stroke-linecap="round"/>
+<path d="M43 20q7-9 14 0-3 8-7 9-4-1-7-9z" fill="#e6dccf"/></g>
+<g id="car">
+<ellipse cx="50" cy="126" rx="48" ry="5" fill="#0006"/>
+<path d="M10 104h16v22H10zM74 104h16v22H74z" fill="#17181c"/>
+<path d="M24 66q3-14 12-14h28q9 0 12 14l5 14H19z" fill="#3f74b8"/><path d="M29 68q2-10 9-10h24q7 0 9 10l3 11H26z" fill="#dfe9ea"/><path d="M42 58h12l-9 21H33z" fill="#fff9"/>
+<path d="M4 71h13v7H8q-4 0-4-7zM96 71H83v7h9q4 0 4-7z" fill="#2c5a97"/>
+<path d="M6 94q0-14 14-15h60q14 1 14 15v18q0 5-6 5H12q-6 0-6-5z" fill="#3f74b8"/><path d="M6 104h88v8q0 5-6 5H12q-6 0-6-5z" fill="#2c5a97"/>
+<path d="M22 82h56l3 5H19z" fill="#8fb1dc"/>
+<circle cx="20" cy="95" r="8" fill="#fff"/><circle cx="80" cy="95" r="8" fill="#fff"/><circle cx="20" cy="95" r="5" fill="#ffe694"/><circle cx="80" cy="95" r="5" fill="#ffe694"/>
+<path d="M33 91h34l-3 12H36z" fill="#26363a"/><path d="M36 95h28M37 99h26" stroke="#cfdcdc" stroke-width="1.500"/>
+<path d="M39 107h22v7H39z" fill="#fff"/><path d="M42 110.500h16" stroke="#26363a" stroke-width="2"/></g>
+<symbol id="person" viewBox="0 0 40 40"><circle cx="20" cy="12" r="8" fill="currentColor"/><path d="M5 38q0-16 15-16t15 16z" fill="currentColor"/></symbol>
+<symbol id="rain" viewBox="0 0 40 40"><path d="M11 25a8 8 0 0 1 0-15 10 10 0 0 1 19 1 7 7 0 0 1 0 14z" fill="currentColor"/><path d="M12 29l-3 7M20 29l-3 7M28 29l-3 7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="sun" viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="currentColor"/><path d="M20 2v6M20 32v6M2 20h6M32 20h6M7 7l4 4M29 29l4 4M7 33l4-4M29 11l4-4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="sock" viewBox="0 0 40 40"><path d="M14 3h13v19q0 4-4 7l-8 7q-5 4-9 0t0-9l8-7z" fill="currentColor" stroke="#141c28" stroke-width="1.500"/><path d="M14 9h13" stroke="#b98d57" stroke-width="2"/></symbol>
+<symbol id="hat" viewBox="0 0 40 40"><path d="M10 28V9q10-5 20 0v19z" fill="currentColor"/><path d="M10 22h20v5H10z" fill="#0003"/><ellipse cx="20" cy="30" rx="18" ry="5" fill="currentColor"/></symbol>
+<symbol id="house" viewBox="0 0 40 40"><path d="M20 4L3 19h5v17h24V19h5z" fill="currentColor"/><path d="M16 24h8v12h-8z" fill="#fff"/></symbol>
+<symbol id="taxi" viewBox="0 0 40 40"><path d="M15 7h10v5H15z" fill="#e2b958"/><path d="M9 13h22l4 9q3 1 3 4v6H2v-6q0-3 3-4z" fill="currentColor"/><path d="M12 15h7v6H9zM21 15h7l3 6H21z" fill="#fff"/><circle cx="10" cy="32" r="4.500" fill="var(--black)"/><circle cx="30" cy="32" r="4.500" fill="var(--black)"/></symbol>
+<symbol id="flame" viewBox="0 0 40 40"><path d="M21 2q2 8 8 14t5 13q-2 9-14 9T6 28q0-7 6-12 0 5 3 6 4-9 6-20z" fill="currentColor"/><path d="M20 21q7 7 5 12-2 4-5 4t-5-4q-2-5 5-12z" fill="#ffe08a"/></symbol>
+<symbol id="toast" viewBox="0 0 40 40"><path d="M8 17q-6-9 5-11h14q11 2 5 11v18H8z" fill="currentColor" stroke="#6b3d12" stroke-width="3"/><path d="M14 15q6-4 12 1t-1 11-11-1 0-11z" fill="#3a1f0a"/></symbol>
+<symbol id="bus" viewBox="0 0 40 40"><rect x="2" y="7" width="36" height="25" rx="5" fill="#e2b958"/><path d="M6 12h7v8H6zM16 12h7v8h-7zM26 12h8v8h-8z" fill="#fff"/><circle cx="11" cy="32" r="4.500" fill="var(--black)"/><circle cx="29" cy="32" r="4.500" fill="var(--black)"/></symbol>
+<symbol id="bug" viewBox="0 0 40 40"><circle cx="20" cy="9" r="7" fill="var(--black)"/><ellipse cx="20" cy="24" rx="15" ry="14" fill="currentColor"/><path d="M20 10v28" stroke="var(--black)" stroke-width="2"/><g fill="var(--black)"><circle cx="13" cy="20" r="3"/><circle cx="27" cy="20" r="3"/><circle cx="13" cy="30" r="2.500"/><circle cx="27" cy="30" r="2.500"/></g></symbol>
+<symbol id="bed" viewBox="0 0 40 40"><path d="M3 10v24M37 24v10" stroke="currentColor" stroke-width="3"/><circle cx="11" cy="19" r="4" fill="#e2b958"/><path d="M4 24h33v6H4zM17 16h15q5 0 5 7H17z" fill="currentColor"/></symbol>
+<symbol id="pinup" viewBox="0 0 40 40"><path d="M20 3l2 24h-4z" fill="#cfd5dc"/><ellipse cx="20" cy="31" rx="15" ry="6" fill="currentColor" stroke="#0000" stroke-width="1.500"/></symbol>
+<symbol id="pinside" viewBox="0 0 40 40"><path d="M36 35L14 21l-3 4z" fill="#cfd5dc"/><ellipse cx="12" cy="21" rx="6" ry="15" transform="rotate(-32 12 21)" fill="currentColor" stroke="#0000" stroke-width="1.500"/></symbol><symbol id="brolly" viewBox="0 0 40 40"><path d="M20 5v28q0 4-4 4t-4-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M3 21Q5 5 20 5t17 16q-4-4-8.500 0-4-4-8.500 0-4-4-8.500 0-4.500-4-8.500 0z" fill="currentColor"/></symbol></defs></svg><div id="page"><main><div id="puzzle">
+<section class="curtain" id="stage"><div class="in"><div id="steps"></div><h1 id="name">Small hospital, big hospital</h1><p id="q">One hospital has 15 births a day, another has 45. Which has more days when over 60% of the babies are boys?</p><div id="board"></div></div>
+<div class="floor" id="sfloor"><div class="in"><p id="say" aria-live="polite"></p><div id="acts"></div></div></div></section>
+<section id="before" class="in"><p>Guess first. Then you can play it, test it thousands of times and see why.</p></section>
+<div id="after" hidden>
+<section class="in"><p id="yours"></p><div id="mine" aria-label="Your own results"></div></section>
+
+
+<section id="lab" class="band"><div class="in"><h2>Now test it</h2><p id="optnote" class="cap">Changing a setting changes the game above too.</p><div id="opts"></div><div id="runs"></div>
+<div id="wrap"><div id="key"></div><svg id="chart" role="img" aria-label="Results as the number of rounds grows"></svg><div id="tip" hidden></div></div>
+<p class="cap" id="hint"></p><p class="cap" id="voids"></p><table><thead id="hd"></thead><tbody id="rows"></tbody></table>
+<button class="plain" id="over" style="margin-top:18px">Start over from zero</button></div></section>
+
+
+<section id="why" class="band"><div class="in" id="whybox" tabindex="-1"></div></section>
+</div>
+<div id="onward" class="in"></div>
+</div></main></div><script>const PAGE={"again":["An online shop lists its products by average star rating. The top ten all score a perfect 5.0. What do they most likely have in common?",["They have very few ratings","They’re the best things in the shop","They cost the most"],0,"Three happy buyers are enough for a perfect score. After 3,000 ratings somebody is bound to have been disappointed. The bottom of the list will be full of products with few ratings too.","Small samples produce the extremes, at both ends."],"explain":[["explainers/luck-does-not-repay","Luck is drowned, not repaid"]]}</script><script src="../assets/puzzles/lib.js"></script><script src="../assets/puzzles/p1.js"></script><script src="../assets/puzzles/p2.js"></script><script src="../assets/puzzles/p3.js"></script><script src="../assets/puzzles/p4.js"></script><script src="../assets/puzzles/p5.js"></script><script src="../assets/puzzles/p6.js"></script><script src="../assets/puzzles/p7.js"></script><script src="../assets/puzzles/p8.js"></script><script src="../assets/puzzles/p9.js"></script><script src="../assets/puzzles/p10.js"></script><script src="../assets/puzzles/p11.js"></script><script src="../assets/puzzles/order.js"></script><script src="../assets/puzzles/links.js"></script><script src="../assets/puzzles/app.js"></script>
+</body></html>

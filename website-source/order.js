@@ -1,0 +1,5 @@
+/* one list, by theme: each later puzzle goes straight after the one named beside it */
+{const PUT=[['nobody-wins','one-in-a-million'],['crooked-coin','drawing-straws'],['two-bags','crooked-coin'],['seventh-game','underdog'],['beat-the-champion','seventh-game'],['record-years','lucky-manager'],['seven-shuffles','shuffled-before'],['first-digits','seven-shuffles'],['meeting-for-coffee','matching-pins'],['needle-and-floor','meeting-for-coffee'],['broken-stick','needle-and-floor'],['numbered-taxis','which-bag'],['friends-of-friends','rude-dates'],['class-size','friends-of-friends'],['quiz-order','push-your-luck'],['average-speed','why-the-bus-takes-so-long'],['two-umbrellas','random-walk-home'],['drunk-bird','two-umbrellas'],['surname','against-the-casino'],['bigger-number','two-envelopes']];
+ const at=id=>{const i=ALL.findIndex(p=>p.id===id);if(i<0)throw Error('no puzzle '+id);return i};
+ for(const[id,after]of PUT){const[p]=ALL.splice(at(id),1),i=at(after);p.ch=ALL[i].ch;ALL.splice(i+1,0,p)}
+ ALL.forEach((p,i)=>p.no=i+1);CH.length=9;CH.forEach((h,i)=>h.from=ALL.find(p=>p.ch===i+1).no)}
